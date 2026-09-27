@@ -1976,6 +1976,19 @@ function initMenuPage(initialCategory = 'All') {
   const priceFilterSelect = document.getElementById('price-filter-select');
   const sortSelect = document.getElementById('menu-sort-select');
 
+  // Parse URL search parameters (supports Google Sitelinks SearchBox ?q=...)
+  try {
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramQuery = urlParams.get('q') || urlParams.get('search') || '';
+    if (paramQuery) {
+      searchQuery = paramQuery.trim();
+      if (searchInput) searchInput.value = searchQuery;
+      if (searchClear) searchClear.style.display = 'block';
+    }
+  } catch (err) {
+    console.error('Error parsing search params:', err);
+  }
+
   function getFilteredItems() {
     return KFC_MENU_DATA.filter(item => {
       // Category match
@@ -2374,16 +2387,30 @@ function initNavigation() {
       drawer.classList.add('open');
       overlay.classList.add('open');
       document.body.style.overflow = 'hidden';
+      mobileToggle.setAttribute('aria-expanded', 'true');
     });
 
     const closeNav = () => {
       drawer.classList.remove('open');
       overlay.classList.remove('open');
       document.body.style.overflow = '';
+      mobileToggle.setAttribute('aria-expanded', 'false');
     };
 
     if (drawerClose) drawerClose.addEventListener('click', closeNav);
     overlay.addEventListener('click', closeNav);
+
+    // Close drawer when any nav link is clicked
+    drawer.querySelectorAll('.mobile-nav-links a').forEach(link => {
+      link.addEventListener('click', closeNav);
+    });
+
+    // Close on Escape key for accessibility
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) {
+        closeNav();
+      }
+    });
   }
 }
 
