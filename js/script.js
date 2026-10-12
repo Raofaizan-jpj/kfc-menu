@@ -13,7 +13,23 @@
     'chicago': '/city-chicago',
     'houston': '/city-houston',
     'miami': '/city-miami',
-    'dallas': '/city-dallas'
+    'dallas': '/city-dallas',
+    'phoenix': '/city-phoenix',
+    'philadelphia': '/city-philadelphia',
+    'san-antonio': '/city-san-antonio',
+    'san-diego': '/city-san-diego',
+    'atlanta': '/city-atlanta',
+    'orlando': '/city-orlando',
+    'las-vegas': '/city-las-vegas',
+    'seattle': '/city-seattle',
+    'denver': '/city-denver',
+    'san-francisco': '/city-san-francisco',
+    'boston': '/city-boston',
+    'austin': '/city-austin',
+    'columbus': '/city-columbus',
+    'charlotte': '/city-charlotte',
+    'indianapolis': '/city-indianapolis',
+    'jacksonville': '/city-jacksonville'
   };
 
   try {
@@ -2156,7 +2172,23 @@ function initCityPage() {
     'chicago': '/city-chicago',
     'houston': '/city-houston',
     'miami': '/city-miami',
-    'dallas': '/city-dallas'
+    'dallas': '/city-dallas',
+    'phoenix': '/city-phoenix',
+    'philadelphia': '/city-philadelphia',
+    'san-antonio': '/city-san-antonio',
+    'san-diego': '/city-san-diego',
+    'atlanta': '/city-atlanta',
+    'orlando': '/city-orlando',
+    'las-vegas': '/city-las-vegas',
+    'seattle': '/city-seattle',
+    'denver': '/city-denver',
+    'san-francisco': '/city-san-francisco',
+    'boston': '/city-boston',
+    'austin': '/city-austin',
+    'columbus': '/city-columbus',
+    'charlotte': '/city-charlotte',
+    'indianapolis': '/city-indianapolis',
+    'jacksonville': '/city-jacksonville'
   };
   const cityPath = dedicatedCityRoutes[city.slug.toLowerCase()] 
     ? dedicatedCityRoutes[city.slug.toLowerCase()] 

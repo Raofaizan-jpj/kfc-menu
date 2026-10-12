@@ -1,0 +1,49 @@
+# KFC USA Menu & Prices (2026 Directory)
+
+> Comprehensive, independent consumer price directory, nutritional guide, and metropolitan outlet locator for Kentucky Fried Chicken (KFC) locations across the United States.
+
+## Core Documentation & Taxonomy
+- [Full KFC Menu & Prices](https://kfc-menu-orpin.vercel.app/menu): Complete breakdown of all chicken buckets, combos, sandwiches, sides, desserts, and beverages with standard USD prices and calorie counts.
+- [KFC Chicken Sandwiches](https://kfc-menu-orpin.vercel.app/burgers): Detailed guide to the Classic Chicken Sandwich, Spicy Zinger-style sandwich, Bacon & Cheese, and Chicken Littles.
+- [Fried Chicken & Tenders](https://kfc-menu-orpin.vercel.app/chicken): Original Recipe chicken, Extra Crispy tenders, Saucy Nuggets, and hot wings.
+- [Meal Combos & Bowls](https://kfc-menu-orpin.vercel.app/combos): Individual combos, KFC Famous Bowls, Mac & Cheese bowls, and pot pies.
+- [Big Box Meals](https://kfc-menu-orpin.vercel.app/signature-boxes): High-value signature box meals with fries, biscuits, and drinks.
+- [Family Meals & Buckets](https://kfc-menu-orpin.vercel.app/family-deals): 8-piece, 12-piece, 16-piece, and 20-piece family buckets with large sides and buttermilk biscuits.
+- [Sides, Gravy & Biscuits](https://kfc-menu-orpin.vercel.app/snacks): Secret Recipe Fries, Mashed Potatoes with Gravy, Coleslaw, Mac & Cheese, and Sweet Corn.
+- [Beverages & Drinks](https://kfc-menu-orpin.vercel.app/beverages): Pepsi fountain beverages, exclusive MTN DEW Sweet Lightning, and Southern Sweet Tea.
+- [Taste of KFC Deals](https://kfc-menu-orpin.vercel.app/deals): Current value deals, $20 Taste of KFC deal, 2-piece drum & thigh special, and digital app discounts.
+
+## US Metropolitan Cities Directory (22 Major Metro Areas)
+- [US Cities Hub](https://kfc-menu-orpin.vercel.app/cities): Directory of all 22 covered US metropolitan cities.
+- [New York City, NY](https://kfc-menu-orpin.vercel.app/city-new-york): Manhattan, Brooklyn, Queens, Bronx, Staten Island.
+- [Los Angeles, CA](https://kfc-menu-orpin.vercel.app/city-los-angeles): Hollywood, DTLA, Koreatown, Santa Monica, Long Beach.
+- [Chicago, IL](https://kfc-menu-orpin.vercel.app/city-chicago): The Loop, Lincoln Park, Logan Square, South Side.
+- [Houston, TX](https://kfc-menu-orpin.vercel.app/city-houston): Midtown, Galleria, Katy Fwy, Sugar Land.
+- [Miami, FL](https://kfc-menu-orpin.vercel.app/city-miami): South Beach, Little Havana, Brickell, Coral Gables.
+- [Dallas, TX](https://kfc-menu-orpin.vercel.app/city-dallas): Downtown Dallas, Uptown, Plano, Arlington, Fort Worth.
+- [Phoenix, AZ](https://kfc-menu-orpin.vercel.app/city-phoenix): Camelback Rd, Scottsdale, Tempe, Mesa, Glendale.
+- [Philadelphia, PA](https://kfc-menu-orpin.vercel.app/city-philadelphia): Center City, South Philly, University City.
+- [San Antonio, TX](https://kfc-menu-orpin.vercel.app/city-san-antonio): River Walk area, Alamo Heights, Medical Center.
+- [San Diego, CA](https://kfc-menu-orpin.vercel.app/city-san-diego): Mission Valley, Pacific Beach, Chula Vista.
+- [Atlanta, GA](https://kfc-menu-orpin.vercel.app/city-atlanta): Midtown, Downtown, Buckhead, Airport area.
+- [Orlando, FL](https://kfc-menu-orpin.vercel.app/city-orlando): International Drive, Kissimmee, Universal Blvd.
+- [Las Vegas, NV](https://kfc-menu-orpin.vercel.app/city-las-vegas): Strip vicinity, Henderson, North Las Vegas.
+- [Seattle, WA](https://kfc-menu-orpin.vercel.app/city-seattle): Downtown, Rainier Ave, Ballard, Bellevue.
+- [Denver, CO](https://kfc-menu-orpin.vercel.app/city-denver): Colfax Ave, Downtown, Aurora, Lakewood.
+- [San Francisco, CA](https://kfc-menu-orpin.vercel.app/city-san-francisco): Mission District, Geary Blvd, Oakland.
+- [Boston, MA](https://kfc-menu-orpin.vercel.app/city-boston): Dorchester, Roxbury, Cambridge, Quincy.
+- [Austin, TX](https://kfc-menu-orpin.vercel.app/city-austin): South Congress, North Lamar, Riverside Dr.
+- [Columbus, OH](https://kfc-menu-orpin.vercel.app/city-columbus): High St (OSU campus), Dublin, Westerville.
+- [Charlotte, NC](https://kfc-menu-orpin.vercel.app/city-charlotte): South Blvd, University City, Independence Blvd.
+- [Indianapolis, IN](https://kfc-menu-orpin.vercel.app/city-indianapolis): Speedway, Broad Ripple, Greenwood, Carmel.
+- [Jacksonville, FL](https://kfc-menu-orpin.vercel.app/city-jacksonville): Beach Blvd, Southside, Arlington, Orange Park.
+
+## Pricing & Currency Standards
+- All listed prices are in United States Dollars (USD, $).
+- Prices represent estimated national and metropolitan retail averages for KFC franchise and corporate locations.
+- Franchise locations may adjust pricing by region, local sales tax rates, drive-thru operations, and third-party delivery platforms (DoorDash, Uber Eats, Grubhub).
+
+## Editorial & Fact-Checking Policy
+- [Editorial Policy](https://kfc-menu-orpin.vercel.app/editorial-policy): Information is reviewed, verified against in-store receipts and official disclosures, and updated regularly.
+- [About Us](https://kfc-menu-orpin.vercel.app/about): Independent editorial consumer guide. Not affiliated with or endorsed by KFC Corporation or Yum! Brands.
+- [Disclaimer](https://kfc-menu-orpin.vercel.app/disclaimer): Independent informational resource for US consumers.
