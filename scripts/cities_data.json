@@ -4,18 +4,39 @@
     "name": "New York City, NY",
     "state": "New York",
     "stateShort": "NY",
-    "outlets": "65+ Outlets",
-    "highlights": ["Times Square (242 W 42nd St)", "Harlem (215 W 125th St)", "Downtown Brooklyn (495 Fulton St)", "Flatbush (1048 Flatbush Ave)", "Flushing (40-24 Main St)", "Astoria (31-14 Steinway St)", "Grand Concourse (2481 Grand Concourse)", "Staten Island Mall"],
-    "deliveryHours": "10:30 AM - 02:00 AM (Late Night)",
+    "outlets": "Metro Locations",
+    "highlights": [
+      "Times Square (242 W 42nd St)",
+      "Harlem (215 W 125th St)",
+      "Downtown Brooklyn (495 Fulton St)",
+      "Flatbush (1048 Flatbush Ave)",
+      "Flushing (40-24 Main St)",
+      "Astoria (31-14 Steinway St)",
+      "Grand Concourse (2481 Grand Concourse)",
+      "Staten Island Mall"
+    ],
+    "deliveryHours": "Check local KFC app for store hours",
     "popularCombo": "KFC Spicy Chicken Sandwich Combo & 8 Pc Bucket",
     "taxRate": "8.875%",
     "taxDetails": "8.875% combined NYC and NY State sales tax (4.0% NY State + 4.5% NYC + 0.375% MCTD surcharge)",
     "heroSubtitle": "Explore KFC menu prices in New York City for 2026. Find local prices across Manhattan, Brooklyn, and Queens for crispy chicken, buckets, and combo meals.",
     "faqs": [
-      { "q": "What is the price of a KFC Chicken Sandwich in New York City?", "a": "The standalone KFC Chicken Sandwich in NYC is typically priced around $5.99 to $6.49, while the full combo with Secret Recipe Fries and a medium drink averages $9.49 to $9.99." },
-      { "q": "Where are the busiest KFC locations in New York City?", "a": "Key flagship branches operate near Times Square Manhattan, Harlem 125th St, Flatbush Ave Brooklyn, Flushing Queens, and Grand Concourse in the Bronx." },
-      { "q": "Is late night KFC delivery available in Manhattan and Brooklyn?", "a": "Yes! Numerous KFC locations in Manhattan and Brooklyn offer late-night delivery until 2:00 AM via the KFC app, DoorDash, and Uber Eats." },
-      { "q": "What is the total sales tax on KFC in NYC?", "a": "Fast food orders in NYC are subject to a combined sales tax rate of 8.875% (4.0% NY State + 4.5% NYC + 0.375% MCTD surcharge)." }
+      {
+        "q": "What is the price of a KFC Chicken Sandwich in New York City?",
+        "a": "The standalone KFC Chicken Sandwich in NYC is typically priced around $5.49 to $6.49, while the full combo with Secret Recipe Fries and a medium drink averages $8.49 to $9.99."
+      },
+      {
+        "q": "Where are the busiest KFC locations in New York City?",
+        "a": "Key flagship branches operate near Times Square Manhattan, Harlem 125th St, Flatbush Ave Brooklyn, Flushing Queens, and Grand Concourse in the Bronx."
+      },
+      {
+        "q": "Is late night KFC delivery available in Manhattan and Brooklyn?",
+        "a": "Yes! Numerous KFC locations in Manhattan and Brooklyn offer late-night delivery until 2:00 AM via the KFC app, DoorDash, and Uber Eats."
+      },
+      {
+        "q": "What is the total sales tax on KFC in NYC?",
+        "a": "Fast food orders in NYC are subject to a combined sales tax rate of 8.875% (4.0% NY State + 4.5% NYC + 0.375% MCTD surcharge)."
+      }
     ]
   },
   {
@@ -23,17 +44,35 @@
     "name": "Los Angeles, CA",
     "state": "California",
     "stateShort": "CA",
-    "outlets": "55+ Outlets",
-    "highlights": ["Hollywood (6150 Sunset Blvd)", "DTLA (806 S Broadway)", "Koreatown (3405 W 3rd St)", "Santa Monica (1902 Lincoln Blvd)", "Long Beach (1811 Long Beach Blvd)", "Pasadena (1717 E Colorado Blvd)", "Glendale (1133 S Central Ave)", "Culver City (10740 Jefferson Blvd)"],
-    "deliveryHours": "10:00 AM - 01:00 AM",
+    "outlets": "Metro Locations",
+    "highlights": [
+      "Hollywood (6150 Sunset Blvd)",
+      "DTLA (806 S Broadway)",
+      "Koreatown (3405 W 3rd St)",
+      "Santa Monica (1902 Lincoln Blvd)",
+      "Long Beach (1811 Long Beach Blvd)",
+      "Pasadena (1717 E Colorado Blvd)",
+      "Glendale (1133 S Central Ave)",
+      "Culver City (10740 Jefferson Blvd)"
+    ],
+    "deliveryHours": "Check local KFC app for store hours",
     "popularCombo": "10 Pc Saucy Nuggets & 12 Pc Family Feast",
     "taxRate": "9.50%",
     "taxDetails": "9.50% combined sales tax (6.0% California state + 0.25% county + 3.25% local city district tax)",
-    "heroSubtitle": "Discover KFC menu prices in Los Angeles, California for 2026. Compare local prices for chicken sandwiches, saucy nuggets, and buckets in Hollywood, DTLA, and Santa Monica.",
+    "heroSubtitle": "Discover KFC menu prices in Los Angeles, California for 2026. Compare local prices for chicken sandwiches, saucy nuggets, and buckets in Hollywood and DTLA.",
     "faqs": [
-      { "q": "Are KFC prices in Los Angeles subject to local California sales taxes?", "a": "Yes, listed menu prices in Los Angeles are before local state and county sales taxes. The combined sales tax rate in the City of Los Angeles is 9.50%." },
-      { "q": "Where are the busiest KFC drive-thrus in LA?", "a": "High-volume drive-thru branches include 6150 Sunset Blvd in Hollywood, 3405 W 3rd St in Koreatown, 1902 Lincoln Blvd in Santa Monica, and Long Beach Blvd." },
-      { "q": "How much is the KFC Famous Bowl in Los Angeles?", "a": "The KFC Famous Bowl is priced at $6.99 across the Greater Los Angeles metropolitan area." }
+      {
+        "q": "Are KFC prices in Los Angeles subject to local California sales taxes?",
+        "a": "Yes, listed menu prices in Los Angeles are before local state and county sales taxes. The combined sales tax rate in the City of Los Angeles is 9.50%."
+      },
+      {
+        "q": "Where are the busiest KFC drive-thrus in LA?",
+        "a": "High-volume drive-thru branches include 6150 Sunset Blvd in Hollywood, 3405 W 3rd St in Koreatown, 1902 Lincoln Blvd in Santa Monica, and Long Beach Blvd."
+      },
+      {
+        "q": "How much is the KFC Famous Bowl in Los Angeles?",
+        "a": "The KFC Famous Bowl is priced at $5.00–$6.99 across the Greater Los Angeles metropolitan area."
+      }
     ]
   },
   {
@@ -41,17 +80,35 @@
     "name": "Chicago, IL",
     "state": "Illinois",
     "stateShort": "IL",
-    "outlets": "40+ Outlets",
-    "highlights": ["The Loop (29 E Adams St)", "Lincoln Park (2438 N Lincoln Ave)", "Logan Square (2555 N Milwaukee Ave)", "South Side (8307 S Stony Island Ave)", "Evanston (1140 Dodge Ave)", "Midway Area (5140 S Pulaski Rd)", "Schaumburg (Golf Rd & Meacham)", "Cicero (3040 S Cicero Ave)"],
-    "deliveryHours": "10:30 AM - 12:30 AM",
+    "outlets": "Metro Locations",
+    "highlights": [
+      "The Loop (29 E Adams St)",
+      "Lincoln Park (2438 N Lincoln Ave)",
+      "Logan Square (2555 N Milwaukee Ave)",
+      "South Side (8307 S Stony Island Ave)",
+      "Evanston (1140 Dodge Ave)",
+      "Midway Area (5140 S Pulaski Rd)",
+      "Schaumburg (Golf Rd & Meacham)",
+      "Cicero (3040 S Cicero Ave)"
+    ],
+    "deliveryHours": "Check local KFC app for store hours",
     "popularCombo": "3 Pc Hand-Breaded Tenders & Famous Bowl",
     "taxRate": "10.25%",
     "taxDetails": "10.25% combined sales and restaurant tax (6.25% Illinois state + 1.75% Cook County + 1.25% City of Chicago + 0.25% Regional + 0.75% special restaurant tax)",
-    "heroSubtitle": "Find updated KFC menu prices in Chicago, Illinois for 2026. Compare city prices for chicken sandwiches, tender combos, and family buckets across the Loop and suburban Cook County.",
+    "heroSubtitle": "Find updated KFC menu prices in Chicago, Illinois for 2026. Compare city prices for chicken sandwiches, tender combos, and family buckets across Cook County.",
     "faqs": [
-      { "q": "Can I order KFC catering buckets in Chicago?", "a": "Yes, Chicago branches offer 16-piece and 20-piece tenders catering boxes ideal for tailgates, family gatherings, and office catering." },
-      { "q": "What is the 3 Pc Tenders Combo price in Chicago?", "a": "The 3 Pc Tenders Combo with Secret Recipe Fries, a warm buttermilk biscuit, dipping sauce, and a medium drink is priced at $8.99." },
-      { "q": "What is the sales tax rate for KFC in the City of Chicago?", "a": "Prepared food orders at restaurant counters in Chicago carry a combined sales and dining tax rate of 10.25%, which is automatically calculated at checkout." }
+      {
+        "q": "Can I order KFC catering buckets in Chicago?",
+        "a": "Yes, Chicago branches offer 16-piece and 20-piece tenders catering boxes ideal for tailgates, family gatherings, and office catering."
+      },
+      {
+        "q": "What is the 3 Pc Tenders Combo price in Chicago?",
+        "a": "The 3 Pc Tenders Combo with Secret Recipe Fries, a warm buttermilk biscuit, dipping sauce, and a medium drink is priced at $8.99."
+      },
+      {
+        "q": "What is the sales tax rate for KFC in the City of Chicago?",
+        "a": "Prepared food orders at restaurant counters in Chicago carry a combined sales and dining tax rate of 10.25%, which is automatically calculated at checkout."
+      }
     ]
   },
   {
@@ -59,17 +116,35 @@
     "name": "Houston, TX",
     "state": "Texas",
     "stateShort": "TX",
-    "outlets": "48+ Outlets",
-    "highlights": ["Midtown (2405 Louisiana St)", "Galleria (5030 Westheimer Rd)", "Katy Freeway (10480 Katy Fwy)", "Northwest (12220 Northwest Fwy)", "Sugar Land (14030 Southwest Fwy)", "Spring (20410 I-45 N)", "Pearland (2710 Broadway St)", "Pasadena (3224 Spencer Hwy)"],
-    "deliveryHours": "10:30 AM - 01:00 AM",
+    "outlets": "Metro Locations",
+    "highlights": [
+      "Midtown (2405 Louisiana St)",
+      "Galleria (5030 Westheimer Rd)",
+      "Katy Freeway (10480 Katy Fwy)",
+      "Northwest (12220 Northwest Fwy)",
+      "Sugar Land (14030 Southwest Fwy)",
+      "Spring (20410 I-45 N)",
+      "Pearland (2710 Broadway St)",
+      "Pasadena (3224 Spencer Hwy)"
+    ],
+    "deliveryHours": "Check local KFC app for store hours",
     "popularCombo": "8 Pc Chicken Meal & MTN DEW Sweet Lightning",
     "taxRate": "8.25%",
     "taxDetails": "8.25% combined sales tax (6.25% Texas state tax + 2.0% local city/transit tax)",
-    "heroSubtitle": "Explore KFC menu prices in Houston, Texas for 2026. View local pricing, dual drive-thru locations, and family bucket meal deals across Harris and Fort Bend Counties.",
+    "heroSubtitle": "Explore KFC menu prices in Houston, Texas for 2026. View local pricing, dual drive-thru locations, and family bucket meal deals across the Houston metro area.",
     "faqs": [
-      { "q": "Does KFC Houston carry MTN DEW Sweet Lightning on tap?", "a": "Yes, all official KFC fountain dispensers in Houston carry the exclusive Sweet Lightning peach-honey flavor." },
-      { "q": "What is the price of the $20 Taste of KFC deal in Houston?", "a": "The $20 Taste of KFC Meal Deal (6 pcs chicken, 4 individual sides, 4 biscuits) is available for $20.00 at participating Houston locations." },
-      { "q": "What is the sales tax on KFC in Houston, TX?", "a": "The sales tax on restaurant meals in Houston is 8.25% (6.25% Texas state tax + 2.0% local city/transit tax)." }
+      {
+        "q": "Does KFC Houston carry MTN DEW Sweet Lightning on tap?",
+        "a": "Yes, all official KFC fountain dispensers in Houston carry the exclusive Sweet Lightning peach-honey flavor."
+      },
+      {
+        "q": "What is the price of the $20 Taste of KFC deal in Houston?",
+        "a": "The $20 Taste of KFC Meal Deal (6 pcs chicken, 4 individual sides, 4 biscuits) is available for $20.00 at participating Houston locations."
+      },
+      {
+        "q": "What is the sales tax on KFC in Houston, TX?",
+        "a": "The sales tax on restaurant meals in Houston is 8.25% (6.25% Texas state tax + 2.0% local city/transit tax)."
+      }
     ]
   },
   {
@@ -77,17 +152,35 @@
     "name": "Miami, FL",
     "state": "Florida",
     "stateShort": "FL",
-    "outlets": "32+ Outlets",
-    "highlights": ["South Beach (1420 Alton Rd)", "Little Havana (1690 SW 8th St)", "Brickell / Downtown (200 SW 8th St)", "Coral Gables (3800 SW 8th St)", "Hialeah (4900 E 4th Ave)", "Doral (8601 NW 36th St)", "Miami Gardens (18300 NW 27th Ave)", "North Miami (12300 Biscayne Blvd)"],
-    "deliveryHours": "10:30 AM - 02:00 AM",
+    "outlets": "Metro Locations",
+    "highlights": [
+      "South Beach (1420 Alton Rd)",
+      "Little Havana (1690 SW 8th St)",
+      "Brickell / Downtown (200 SW 8th St)",
+      "Coral Gables (3800 SW 8th St)",
+      "Hialeah (4900 E 4th Ave)",
+      "Doral (8601 NW 36th St)",
+      "Miami Gardens (18300 NW 27th Ave)",
+      "North Miami (12300 Biscayne Blvd)"
+    ],
+    "deliveryHours": "Check local KFC app for store hours",
     "popularCombo": "KFC Spicy Chicken Sandwich & 12 Pc Nuggets",
     "taxRate": "7.00%",
     "taxDetails": "7.00% combined sales tax (6.0% Florida state tax + 1.0% county surtax)",
-    "heroSubtitle": "Browse KFC menu prices in Miami, Florida for 2026. Find prices in South Beach, Little Havana, and Brickell for spicy chicken sandwiches, nuggets, and late-night delivery.",
+    "heroSubtitle": "Browse KFC menu prices in Miami, Florida for 2026. Find prices in South Beach and Little Havana for spicy chicken sandwiches, nuggets, and family buckets.",
     "faqs": [
-      { "q": "Is there a bilingual Spanish KFC menu in Miami?", "a": "Yes, KFC locations across Miami and Hialeah provide bilingual English/Spanish service and menu assistance (Menú y Precios de KFC en Estados Unidos / KFC Precios USA)." },
-      { "q": "How much are 12 Pc Nuggets in Miami?", "a": "12 pieces of 100% white-meat hand-breaded nuggets cost approximately $7.99 across Miami outlets." },
-      { "q": "What is the sales tax on KFC meals in Miami?", "a": "Fast food purchases in Miami-Dade County include a total 7.00% sales tax (6.0% Florida state tax + 1.0% county surtax)." }
+      {
+        "q": "Is there a bilingual Spanish KFC menu in Miami?",
+        "a": "Yes, KFC locations across Miami and Hialeah provide bilingual English/Spanish service and menu assistance (Menú y Precios de KFC en Estados Unidos / KFC Precios USA)."
+      },
+      {
+        "q": "How much are 12 Pc Nuggets in Miami?",
+        "a": "12 pieces of 100% white-meat hand-breaded nuggets cost approximately $7.99 across Miami outlets."
+      },
+      {
+        "q": "What is the sales tax on KFC meals in Miami?",
+        "a": "Fast food purchases in Miami-Dade County include a total 7.00% sales tax (6.0% Florida state tax + 1.0% county surtax)."
+      }
     ]
   },
   {
@@ -95,17 +188,35 @@
     "name": "Dallas, TX",
     "state": "Texas",
     "stateShort": "TX",
-    "outlets": "38+ Outlets",
-    "highlights": ["Downtown Dallas (2914 S Lancaster Rd)", "Uptown / Oak Lawn (3905 Lemmon Ave)", "Arlington - AT&T Stadium (901 E Division St)", "Plano (2205 W 15th St)", "Irving (3400 N Belt Line Rd)", "Fort Worth (3100 S University Dr)", "Garland (1521 N Jupiter Rd)", "Frisco (8855 Preston Rd)"],
-    "deliveryHours": "10:30 AM - 12:00 AM",
+    "outlets": "Metro Locations",
+    "highlights": [
+      "Downtown Dallas (2914 S Lancaster Rd)",
+      "Uptown / Oak Lawn (3905 Lemmon Ave)",
+      "Arlington - AT&T Stadium (901 E Division St)",
+      "Plano (2205 W 15th St)",
+      "Irving (3400 N Belt Line Rd)",
+      "Fort Worth (3100 S University Dr)",
+      "Garland (1521 N Jupiter Rd)",
+      "Frisco (8855 Preston Rd)"
+    ],
+    "deliveryHours": "Check local KFC app for store hours",
     "popularCombo": "12 Pc Family Feast & Extra Crispy Tenders",
     "taxRate": "8.25%",
     "taxDetails": "8.25% combined sales tax (6.25% Texas state sales tax + 2.0% local municipal and transit tax)",
     "heroSubtitle": "Find KFC menu prices in Dallas-Fort Worth, Texas for 2026. Browse local bucket prices, meal combos, and drive-thru hours across the Dallas metro area.",
     "faqs": [
-      { "q": "What is the cost of a 12 Pc Family Feast in Dallas?", "a": "The 12 Pc Family Feast (12 pieces of chicken, 3 large homestyle sides, 6 buttermilk biscuits) is priced at $33.99 across participating DFW restaurants." },
-      { "q": "What is the sales tax rate on KFC orders in Dallas, TX?", "a": "KFC restaurant and takeout purchases in Dallas County and Fort Worth are subject to an 8.25% combined sales tax (6.25% Texas state sales tax + 2.0% local municipal and transit tax)." },
-      { "q": "Does KFC in Dallas deliver through DoorDash and Uber Eats?", "a": "Yes, KFC locations across the DFW metroplex provide doorstep delivery through the official KFC App, DoorDash, Uber Eats, and Grubhub, with select suburban drive-thrus operating until midnight." }
+      {
+        "q": "What is the cost of a 12 Pc Family Feast in Dallas?",
+        "a": "The 12 Pc Family Feast (12 pieces of chicken, 3 large homestyle sides, 6 buttermilk biscuits) is priced at $34.79–$45.69–$53.99 across participating DFW restaurants."
+      },
+      {
+        "q": "What is the sales tax rate on KFC orders in Dallas, TX?",
+        "a": "KFC restaurant and takeout purchases in Dallas County and Fort Worth are subject to an 8.25% combined sales tax (6.25% Texas state sales tax + 2.0% local municipal and transit tax)."
+      },
+      {
+        "q": "Does KFC in Dallas deliver through DoorDash and Uber Eats?",
+        "a": "Yes, KFC locations across the DFW metroplex provide doorstep delivery through the official KFC App, DoorDash, Uber Eats, and Grubhub, with select suburban drive-thrus operating until midnight."
+      }
     ]
   },
   {
@@ -113,17 +224,35 @@
     "name": "Phoenix, AZ",
     "state": "Arizona",
     "stateShort": "AZ",
-    "outlets": "30+ Outlets",
-    "highlights": ["Camelback Rd", "Scottsdale", "Tempe (ASU Campus)", "Mesa", "Glendale", "Chandler", "Downtown Phoenix", "Peoria"],
-    "deliveryHours": "10:00 AM - 11:30 PM",
+    "outlets": "Metro Locations",
+    "highlights": [
+      "Camelback Rd",
+      "Scottsdale",
+      "Tempe (ASU Campus)",
+      "Mesa",
+      "Glendale",
+      "Chandler",
+      "Downtown Phoenix",
+      "Peoria"
+    ],
+    "deliveryHours": "Check local KFC app for store hours",
     "popularCombo": "4 Pc Tenders Big Box & Secret Recipe Fries",
     "taxRate": "8.60%",
     "taxDetails": "8.60% combined sales tax (5.6% Arizona state + 2.3% City of Phoenix + 0.7% Maricopa County)",
-    "heroSubtitle": "Complete guide to KFC menu prices in Phoenix, Arizona for 2026. Discover drive-thru locations, tenders combos, and family bucket deals across the Valley of the Sun.",
+    "heroSubtitle": "Guide to KFC menu prices in Phoenix, Arizona for 2026. Discover drive-thru locations, tenders combos, and family bucket deals across the Valley of the Sun.",
     "faqs": [
-      { "q": "Where is the closest KFC near ASU Tempe campus?", "a": "A popular student KFC location operates on Rural Rd near Apache Blvd in Tempe, offering quick mobile pick-up and late-night drive-thru." },
-      { "q": "What is the price of the 4 Pc Tenders Big Box in Phoenix?", "a": "The 4 Pc Tenders Big Box with Secret Recipe Fries, a warm buttermilk biscuit, dipping sauce, and a medium fountain drink is priced at approximately $9.99 in Phoenix." },
-      { "q": "What is the fast food sales tax in Phoenix, AZ?", "a": "Restaurant dining and takeout orders in Phoenix carry a combined sales tax rate of 8.60% (5.6% Arizona state + 2.3% City of Phoenix + 0.7% Maricopa County)." }
+      {
+        "q": "Where is the closest KFC near ASU Tempe campus?",
+        "a": "A popular student KFC location operates on Rural Rd near Apache Blvd in Tempe, offering quick mobile pick-up and late-night drive-thru."
+      },
+      {
+        "q": "What is the price of the 4 Pc Tenders Big Box in Phoenix?",
+        "a": "The 4 Pc Tenders Big Box with Secret Recipe Fries, a warm buttermilk biscuit, dipping sauce, and a medium fountain drink is priced at approximately $9.99 in Phoenix."
+      },
+      {
+        "q": "What is the fast food sales tax in Phoenix, AZ?",
+        "a": "Restaurant dining and takeout orders in Phoenix carry a combined sales tax rate of 8.60% (5.6% Arizona state + 2.3% City of Phoenix + 0.7% Maricopa County)."
+      }
     ]
   },
   {
@@ -131,17 +260,35 @@
     "name": "Philadelphia, PA",
     "state": "Pennsylvania",
     "stateShort": "PA",
-    "outlets": "28+ Outlets",
-    "highlights": ["Center City", "South Philly (Broad St)", "North Philly", "University City", "Northeast Philly", "Chestnut Hill", "West Philly", "Manayunk"],
-    "deliveryHours": "10:30 AM - 01:00 AM",
+    "outlets": "Metro Locations",
+    "highlights": [
+      "Center City",
+      "South Philly (Broad St)",
+      "North Philly",
+      "University City",
+      "Northeast Philly",
+      "Chestnut Hill",
+      "West Philly",
+      "Manayunk"
+    ],
+    "deliveryHours": "Check local KFC app for store hours",
     "popularCombo": "Famous Bowl & Classic Chicken Sandwich Combo",
     "taxRate": "8.00%",
     "taxDetails": "8.00% combined sales tax (6.0% Pennsylvania state + 2.0% Philadelphia local sales tax)",
-    "heroSubtitle": "Browse KFC prices in Philadelphia, PA for 2026. Find local prices across Center City, South Philly, and University City for famous bowls, sandwiches, and family feasts.",
+    "heroSubtitle": "Browse KFC prices in Philadelphia, PA for 2026. Find local prices across Center City and University City for famous bowls, sandwiches, and family feasts.",
     "faqs": [
-      { "q": "Can I get KFC delivery near South Philly sports stadiums?", "a": "Yes! Outlets along Broad St and Oregon Ave deliver to Citizens Bank Park, Lincoln Financial Field, and Wells Fargo Center via the KFC app, DoorDash, and Uber Eats." },
-      { "q": "What is the price of a KFC Famous Bowl in Philadelphia?", "a": "The KFC Famous Bowl with creamy mashed potatoes, sweet corn, crispy chicken nuggets, homestyle gravy, and melted three-cheese blend is priced at $6.99 across Philadelphia." },
-      { "q": "What is the sales tax on KFC in Philadelphia, PA?", "a": "Prepared food and restaurant meals in Philadelphia carry a combined 8.00% sales tax (6.0% PA state + 2.0% Philadelphia local tax)." }
+      {
+        "q": "Can I get KFC delivery near South Philly sports stadiums?",
+        "a": "Yes! Outlets along Broad St and Oregon Ave deliver to Citizens Bank Park, Lincoln Financial Field, and Wells Fargo Center via the KFC app, DoorDash, and Uber Eats."
+      },
+      {
+        "q": "What is the price of a KFC Famous Bowl in Philadelphia?",
+        "a": "The KFC Famous Bowl with creamy mashed potatoes, sweet corn, crispy chicken nuggets, homestyle gravy, and melted three-cheese blend is priced at $5.00–$6.99 across Philadelphia."
+      },
+      {
+        "q": "What is the sales tax on KFC in Philadelphia, PA?",
+        "a": "Prepared food and restaurant meals in Philadelphia carry a combined 8.00% sales tax (6.0% PA state + 2.0% Philadelphia local tax)."
+      }
     ]
   },
   {
@@ -149,17 +296,35 @@
     "name": "San Antonio, TX",
     "state": "Texas",
     "stateShort": "TX",
-    "outlets": "26+ Outlets",
-    "highlights": ["River Walk area", "Alamo Heights", "San Pedro Ave", "Westover Hills", "Medical Center", "South Park", "Stone Oak", "Live Oak"],
-    "deliveryHours": "10:30 AM - 11:30 PM",
+    "outlets": "Metro Locations",
+    "highlights": [
+      "River Walk area",
+      "Alamo Heights",
+      "San Pedro Ave",
+      "Westover Hills",
+      "Medical Center",
+      "South Park",
+      "Stone Oak",
+      "Live Oak"
+    ],
+    "deliveryHours": "Check local KFC app for store hours",
     "popularCombo": "8 Pc Bucket & Buttermilk Biscuits",
     "taxRate": "8.25%",
     "taxDetails": "8.25% combined sales tax (6.25% Texas state + 2.0% San Antonio local & transit tax)",
     "heroSubtitle": "Explore KFC menu prices in San Antonio, Texas for 2026. Locate drive-thru branches, 8-piece bucket specials, and southern homestyle sides across Bexar County.",
     "faqs": [
-      { "q": "How much are buttermilk biscuits at San Antonio KFCs?", "a": "An individual warm biscuit is $1.29, while a 4-pack of warm buttermilk biscuits is priced at $4.49 across San Antonio branches." },
-      { "q": "What is the price of an 8 Pc chicken meal in San Antonio?", "a": "The 8 Pc Family Meal (8 pieces of chicken, 2 large homestyle sides, 4 buttermilk biscuits) is priced at $24.99 across participating San Antonio locations." },
-      { "q": "Is KFC delivery available near the San Antonio River Walk?", "a": "Yes, downtown and River Walk hotels receive rapid delivery through the KFC App, DoorDash, and Uber Eats from branches on Broadway and San Pedro Ave." }
+      {
+        "q": "How much are buttermilk biscuits at San Antonio KFCs?",
+        "a": "An individual warm biscuit is $1.29, while a 4-pack of warm buttermilk biscuits is priced at $4.49 across San Antonio branches."
+      },
+      {
+        "q": "What is the price of an 8 Pc chicken meal in San Antonio?",
+        "a": "The 8 Pc Family Meal (8 pieces of chicken, 2 large homestyle sides, 4 buttermilk biscuits) is priced at $26.19–$31.99 across participating San Antonio locations."
+      },
+      {
+        "q": "Is KFC delivery available near the San Antonio River Walk?",
+        "a": "Yes, downtown and River Walk hotels receive rapid delivery through the KFC App, DoorDash, and Uber Eats from branches on Broadway and San Pedro Ave."
+      }
     ]
   },
   {
@@ -167,17 +332,35 @@
     "name": "San Diego, CA",
     "state": "California",
     "stateShort": "CA",
-    "outlets": "24+ Outlets",
-    "highlights": ["Mission Valley", "Pacific Beach", "Chula Vista", "El Cajon", "Clairemont", "Escondido", "La Mesa", "National City"],
-    "deliveryHours": "10:30 AM - 11:00 PM",
+    "outlets": "Metro Locations",
+    "highlights": [
+      "Mission Valley",
+      "Pacific Beach",
+      "Chula Vista",
+      "El Cajon",
+      "Clairemont",
+      "Escondido",
+      "La Mesa",
+      "National City"
+    ],
+    "deliveryHours": "Check local KFC app for store hours",
     "popularCombo": "3 Pc Chicken Combo & Southern Sweet Tea",
     "taxRate": "7.75%",
     "taxDetails": "7.75% combined sales tax (6.0% California state + 0.25% county + 1.5% local district tax)",
-    "heroSubtitle": "View KFC prices in San Diego, California for 2026. Explore drive-thru menus, crispy chicken tenders, and family buckets across Mission Valley, Pacific Beach, and Chula Vista.",
+    "heroSubtitle": "View KFC prices in San Diego, California for 2026. Explore drive-thru menus, crispy chicken tenders, and family buckets across Mission Valley and Chula Vista.",
     "faqs": [
-      { "q": "What is the price of the 3 Pc Combo in San Diego?", "a": "The 3 Pc Chicken Combo with Secret Recipe Fries, a warm biscuit, and a medium fountain drink is priced around $10.99 in the San Diego metro area." },
-      { "q": "Where are popular KFC drive-thrus in San Diego?", "a": "High-traffic drive-thru branches operate along Mission Valley, Clairemont Mesa Blvd, El Cajon Blvd, and Broadway in Chula Vista." },
-      { "q": "What is the sales tax rate for KFC in San Diego County?", "a": "Fast food orders in San Diego are subject to a combined sales tax rate of 7.75%." }
+      {
+        "q": "What is the price of the 3 Pc Combo in San Diego?",
+        "a": "The 3 Pc Chicken Combo with Secret Recipe Fries, a warm biscuit, and a medium fountain drink is priced around $10.99 in the San Diego metro area."
+      },
+      {
+        "q": "Where are popular KFC drive-thrus in San Diego?",
+        "a": "High-traffic drive-thru branches operate along Mission Valley, Clairemont Mesa Blvd, El Cajon Blvd, and Broadway in Chula Vista."
+      },
+      {
+        "q": "What is the sales tax rate for KFC in San Diego County?",
+        "a": "Fast food orders in San Diego are subject to a combined sales tax rate of 7.75%."
+      }
     ]
   },
   {
@@ -185,17 +368,35 @@
     "name": "Atlanta, GA",
     "state": "Georgia",
     "stateShort": "GA",
-    "outlets": "35+ Outlets",
-    "highlights": ["Midtown", "Downtown Atlanta", "Buckhead", "Decatur", "Marietta", "College Park", "Alpharetta", "Dunwoody"],
-    "deliveryHours": "10:30 AM - 01:00 AM",
+    "outlets": "Metro Locations",
+    "highlights": [
+      "Midtown",
+      "Downtown Atlanta",
+      "Buckhead",
+      "Decatur",
+      "Marietta",
+      "College Park",
+      "Alpharetta",
+      "Dunwoody"
+    ],
+    "deliveryHours": "Check local KFC app for store hours",
     "popularCombo": "Chunky Pot Pie & Extra Crispy Tenders Combo",
     "taxRate": "8.90%",
     "taxDetails": "8.90% combined sales tax (4.0% Georgia state + 3.0% Fulton County + 1.9% Atlanta municipal/MARTA tax)",
-    "heroSubtitle": "Check KFC menu prices in Atlanta, Georgia for 2026. Discover southern fried chicken combos, chunky pot pies, and late-night delivery across Fulton and DeKalb Counties.",
+    "heroSubtitle": "Check KFC menu prices in Atlanta, Georgia for 2026. Discover southern fried chicken combos, chunky pot pies, and late-night delivery across metro Atlanta.",
     "faqs": [
-      { "q": "Is there a KFC near Atlanta Hartsfield-Jackson Airport?", "a": "Yes! Multiple locations operate along Virginia Ave and Camp Creek Pkwy within minutes of Atlanta Hartsfield-Jackson terminals." },
-      { "q": "How much is the Chunky Pot Pie in Atlanta?", "a": "The KFC Chunky Chicken Pot Pie with golden flaky crust, diced chicken, peas, carrots, and potatoes is priced at $6.99 in Atlanta." },
-      { "q": "What is the sales tax on KFC in the City of Atlanta?", "a": "Prepared food orders within Atlanta city limits carry an 8.90% combined sales tax rate (state, county, city, and MARTA transit)." }
+      {
+        "q": "Is there a KFC near Atlanta Hartsfield-Jackson Airport?",
+        "a": "Yes! Multiple locations operate along Virginia Ave and Camp Creek Pkwy within minutes of Atlanta Hartsfield-Jackson terminals."
+      },
+      {
+        "q": "How much is the Chunky Pot Pie in Atlanta?",
+        "a": "The KFC Chunky Chicken Pot Pie with golden flaky crust, diced chicken, peas, carrots, and potatoes is priced at $5.00–$6.99 in Atlanta."
+      },
+      {
+        "q": "What is the sales tax on KFC in the City of Atlanta?",
+        "a": "Prepared food orders within Atlanta city limits carry an 8.90% combined sales tax rate (state, county, city, and MARTA transit)."
+      }
     ]
   },
   {
@@ -203,17 +404,35 @@
     "name": "Orlando, FL",
     "state": "Florida",
     "stateShort": "FL",
-    "outlets": "25+ Outlets",
-    "highlights": ["International Drive", "Kissimmee", "Universal Blvd", "Downtown Orlando", "Winter Park", "Altamonte Springs", "Lake Buena Vista", "Apopka"],
-    "deliveryHours": "10:30 AM - 01:30 AM",
+    "outlets": "Metro Locations",
+    "highlights": [
+      "International Drive",
+      "Kissimmee",
+      "Universal Blvd",
+      "Downtown Orlando",
+      "Winter Park",
+      "Altamonte Springs",
+      "Lake Buena Vista",
+      "Apopka"
+    ],
+    "deliveryHours": "Check local KFC app for store hours",
     "popularCombo": "16 Pc Mega Feast & Apple Pie Poppers",
     "taxRate": "6.50%",
     "taxDetails": "6.50% combined sales tax (6.0% Florida state + 0.5% Orange County tax)",
-    "heroSubtitle": "Current KFC menu prices in Orlando, Florida for 2026. Browse family feast buckets, crispy tenders, and theme park area delivery along International Drive and Kissimmee.",
+    "heroSubtitle": "Current KFC menu prices in Orlando, Florida for 2026. Browse family feast buckets, crispy tenders, and dining options along International Drive and Kissimmee.",
     "faqs": [
-      { "q": "Can I order family buckets near Disney and Universal in Orlando?", "a": "Yes, high-capacity branches along International Drive, US-192 Kissimmee, and Kirkman Rd specialize in family buckets and express mobile pickup for theme park visitors." },
-      { "q": "What is the price of a 16 Pc Mega Feast in Orlando?", "a": "The 16 Pc Mega Feast with 16 pieces of crispy chicken, 4 large sides, and 8 biscuits is priced at approximately $41.99 in Orlando." },
-      { "q": "What is the sales tax for fast food in Orange County / Orlando?", "a": "Fast food purchases across Orlando and Orange County carry a 6.50% combined sales tax rate." }
+      {
+        "q": "Can I order family buckets near Disney and Universal in Orlando?",
+        "a": "Yes, high-capacity branches along International Drive, US-192 Kissimmee, and Kirkman Rd specialize in family buckets and express mobile pickup for theme park visitors."
+      },
+      {
+        "q": "What is the price of a 16 Pc Mega Feast in Orlando?",
+        "a": "The 16 Pc Mega Feast with 16 pieces of crispy chicken, 4 large sides, and 8 biscuits is priced at approximately $45.69–$53.99 in Orlando."
+      },
+      {
+        "q": "What is the sales tax for fast food in Orange County / Orlando?",
+        "a": "Fast food purchases across Orlando and Orange County carry a 6.50% combined sales tax rate."
+      }
     ]
   },
   {
@@ -221,17 +440,35 @@
     "name": "Las Vegas, NV",
     "state": "Nevada",
     "stateShort": "NV",
-    "outlets": "22+ Outlets",
-    "highlights": ["Las Vegas Strip vicinity", "Henderson", "North Las Vegas", "Spring Valley", "Summerlin", "Paradise", "Centennial Hills", "Sunrise Manor"],
-    "deliveryHours": "10:00 AM - 03:00 AM (Late Night)",
+    "outlets": "Metro Locations",
+    "highlights": [
+      "Las Vegas Strip vicinity",
+      "Henderson",
+      "North Las Vegas",
+      "Spring Valley",
+      "Summerlin",
+      "Paradise",
+      "Centennial Hills",
+      "Sunrise Manor"
+    ],
+    "deliveryHours": "Check local KFC app for store hours",
     "popularCombo": "Spicy Chicken Sandwich Combo & Saucy Nuggets",
     "taxRate": "8.375%",
     "taxDetails": "8.375% combined sales tax (4.6% Nevada state + 3.775% Clark County local tax)",
-    "heroSubtitle": "Discover KFC prices in Las Vegas, Nevada for 2026. Find late-night drive-thru hours, saucy chicken nuggets, and meal combos near the Strip, Henderson, and Summerlin.",
+    "heroSubtitle": "Discover KFC prices in Las Vegas, Nevada for 2026. Find late-night drive-thru hours, saucy nuggets, and meal combos near the Strip, Henderson, and Summerlin.",
     "faqs": [
-      { "q": "How late is KFC open in Las Vegas?", "a": "Multiple Las Vegas branches near the Strip, Maryland Pkwy, and North Las Vegas operate drive-thru lanes until 2:00 AM or 3:00 AM on weekends." },
-      { "q": "What is the price of 10 Pc Saucy Nuggets in Las Vegas?", "a": "10 Pc Saucy Nuggets tossed in Honey BBQ or Korean BBQ sauce cost $6.99 across Las Vegas branches." },
-      { "q": "What is the sales tax on restaurant meals in Clark County, NV?", "a": "Prepared restaurant food in Las Vegas and Clark County carries an 8.375% sales tax rate." }
+      {
+        "q": "How late is KFC open in Las Vegas?",
+        "a": "Multiple Las Vegas branches near the Strip, Maryland Pkwy, and North Las Vegas operate drive-thru lanes until 2:00 AM or 3:00 AM on weekends."
+      },
+      {
+        "q": "What is the price of 10 Pc Saucy Nuggets in Las Vegas?",
+        "a": "10 Pc Saucy Nuggets tossed in Honey BBQ or Korean BBQ sauce cost $5.00–$6.99 across Las Vegas branches."
+      },
+      {
+        "q": "What is the sales tax on restaurant meals in Clark County, NV?",
+        "a": "Prepared restaurant food in Las Vegas and Clark County carries an 8.375% sales tax rate."
+      }
     ]
   },
   {
@@ -239,17 +476,35 @@
     "name": "Seattle, WA",
     "state": "Washington",
     "stateShort": "WA",
-    "outlets": "18+ Outlets",
-    "highlights": ["Downtown Seattle", "Rainier Ave", "Ballard", "Bellevue", "Renton", "Tacoma", "Lynnwood", "Federal Way"],
-    "deliveryHours": "10:30 AM - 11:00 PM",
+    "outlets": "Metro Locations",
+    "highlights": [
+      "Downtown Seattle",
+      "Rainier Ave",
+      "Ballard",
+      "Bellevue",
+      "Renton",
+      "Tacoma",
+      "Lynnwood",
+      "Federal Way"
+    ],
+    "deliveryHours": "Check local KFC app for store hours",
     "popularCombo": "KFC Classic Chicken Sandwich & Famous Bowl",
     "taxRate": "10.35%",
     "taxDetails": "10.35% combined sales tax (6.5% Washington state + 3.85% King County / City of Seattle local tax)",
-    "heroSubtitle": "Find updated KFC menu prices in Seattle, Washington for 2026. Check prices for classic chicken sandwiches, bowls, and buckets across Seattle, Bellevue, and King County.",
+    "heroSubtitle": "Find updated KFC menu prices in Seattle, Washington for 2026. Check prices for classic chicken sandwiches, bowls, and buckets across Seattle and King County.",
     "faqs": [
-      { "q": "How much does a Classic Chicken Sandwich cost in Seattle?", "a": "In the Seattle metropolitan area, the standalone KFC Classic Chicken Sandwich is priced at $5.99." },
-      { "q": "Is contactless mobile pickup available at Seattle KFCs?", "a": "Yes, order ahead on the KFC App for express shelf grab-and-go across Seattle, Bellevue, Renton, and Tacoma branches." },
-      { "q": "What is the fast food sales tax in Seattle, WA?", "a": "Fast food orders within Seattle city limits are subject to a combined sales tax rate of 10.35%." }
+      {
+        "q": "How much does a Classic Chicken Sandwich cost in Seattle?",
+        "a": "In the Seattle metropolitan area, the standalone KFC Classic Chicken Sandwich is priced at $5.99."
+      },
+      {
+        "q": "Is contactless mobile pickup available at Seattle KFCs?",
+        "a": "Yes, order ahead on the KFC App for express shelf grab-and-go across Seattle, Bellevue, Renton, and Tacoma branches."
+      },
+      {
+        "q": "What is the fast food sales tax in Seattle, WA?",
+        "a": "Fast food orders within Seattle city limits are subject to a combined sales tax rate of 10.35%."
+      }
     ]
   },
   {
@@ -257,17 +512,35 @@
     "name": "Denver, CO",
     "state": "Colorado",
     "stateShort": "CO",
-    "outlets": "20+ Outlets",
-    "highlights": ["Colfax Ave", "Downtown Denver", "Aurora", "Lakewood", "Thornton", "Highlands Ranch", "Arvada", "Centennial"],
-    "deliveryHours": "10:30 AM - 11:00 PM",
+    "outlets": "Metro Locations",
+    "highlights": [
+      "Colfax Ave",
+      "Downtown Denver",
+      "Aurora",
+      "Lakewood",
+      "Thornton",
+      "Highlands Ranch",
+      "Arvada",
+      "Centennial"
+    ],
+    "deliveryHours": "Check local KFC app for store hours",
     "popularCombo": "Chunky Chicken Pot Pie & 8 Pc Meal",
     "taxRate": "8.81%",
     "taxDetails": "8.81% combined sales tax (2.9% Colorado state + 4.81% City of Denver + 1.1% RTD transit tax)",
-    "heroSubtitle": "Explore KFC menu prices in Denver, Colorado for 2026. Locate Mile High City outlets, chunky chicken pot pies, and family buckets across Denver, Aurora, and Lakewood.",
+    "heroSubtitle": "Explore KFC menu prices in Denver, Colorado for 2026. Locate Mile High City outlets, chunky chicken pot pies, and family buckets across Denver and Lakewood.",
     "faqs": [
-      { "q": "What is the price of the Chunky Pot Pie in Denver?", "a": "The KFC Chunky Chicken Pot Pie is priced at $6.99 in the Denver metro area." },
-      { "q": "Where are the major KFC branches along Denver transit corridors?", "a": "Key outlets operate along Colfax Ave, Federal Blvd, Sheridan Blvd, and Havana St in Aurora." },
-      { "q": "What is the sales tax on restaurant food in Denver, CO?", "a": "Restaurant dining in the City and County of Denver carries an 8.81% combined sales and RTD transit tax." }
+      {
+        "q": "What is the price of the Chunky Pot Pie in Denver?",
+        "a": "The KFC Chunky Chicken Pot Pie is priced at $5.00–$6.99 in the Denver metro area."
+      },
+      {
+        "q": "Where are the major KFC branches along Denver transit corridors?",
+        "a": "Key outlets operate along Colfax Ave, Federal Blvd, Sheridan Blvd, and Havana St in Aurora."
+      },
+      {
+        "q": "What is the sales tax on restaurant food in Denver, CO?",
+        "a": "Restaurant dining in the City and County of Denver carries an 8.81% combined sales and RTD transit tax."
+      }
     ]
   },
   {
@@ -275,17 +548,35 @@
     "name": "San Francisco, CA",
     "state": "California",
     "stateShort": "CA",
-    "outlets": "16+ Outlets",
-    "highlights": ["Mission District", "Geary Blvd", "South San Francisco", "Oakland", "Daly City", "Berkeley", "San Mateo", "Hayward"],
-    "deliveryHours": "10:30 AM - 11:00 PM",
+    "outlets": "Metro Locations",
+    "highlights": [
+      "Mission District",
+      "Geary Blvd",
+      "South San Francisco",
+      "Oakland",
+      "Daly City",
+      "Berkeley",
+      "San Mateo",
+      "Hayward"
+    ],
+    "deliveryHours": "Check local KFC app for store hours",
     "popularCombo": "5 Pc Tenders Combo & Secret Recipe Fries",
     "taxRate": "8.625%",
     "taxDetails": "8.625% combined sales tax (6.0% California state + 0.25% county + 2.375% local tax)",
-    "heroSubtitle": "Official KFC menu prices in San Francisco and the Bay Area for 2026. Compare local prices for chicken sandwiches, tenders, and family buckets in SF, Oakland, and Daly City.",
+    "heroSubtitle": "Official KFC menu prices in San Francisco and the Bay Area for 2026. Compare local prices for chicken sandwiches, tenders, and family buckets in SF and Oakland.",
     "faqs": [
-      { "q": "Are mobile orders available at SF Bay Area KFC locations?", "a": "Yes, express mobile order pick-up is enabled at all Bay Area locations including Geary Blvd and Mission St." },
-      { "q": "What is the 5 Pc Tenders Combo price in San Francisco?", "a": "The 5 Pc Tenders Combo with Secret Recipe Fries, a warm biscuit, dipping sauce, and beverage costs approximately $11.49 in SF." },
-      { "q": "What is the sales tax rate for KFC in San Francisco County?", "a": "Fast food orders in San Francisco carry an 8.625% combined sales tax rate." }
+      {
+        "q": "Are mobile orders available at SF Bay Area KFC locations?",
+        "a": "Yes, express mobile order pick-up is enabled at all Bay Area locations including Geary Blvd and Mission St."
+      },
+      {
+        "q": "What is the 5 Pc Tenders Combo price in San Francisco?",
+        "a": "The 5 Pc Tenders Combo with Secret Recipe Fries, a warm biscuit, dipping sauce, and beverage costs approximately $11.49 in SF."
+      },
+      {
+        "q": "What is the sales tax rate for KFC in San Francisco County?",
+        "a": "Fast food orders in San Francisco carry an 8.625% combined sales tax rate."
+      }
     ]
   },
   {
@@ -293,17 +584,35 @@
     "name": "Boston, MA",
     "state": "Massachusetts",
     "stateShort": "MA",
-    "outlets": "15+ Outlets",
-    "highlights": ["Dorchester", "Roxbury", "East Boston", "Cambridge", "Quincy", "Medford", "Malden", "Somerville"],
-    "deliveryHours": "10:30 AM - 11:30 PM",
+    "outlets": "Metro Locations",
+    "highlights": [
+      "Dorchester",
+      "Roxbury",
+      "East Boston",
+      "Cambridge",
+      "Quincy",
+      "Medford",
+      "Malden",
+      "Somerville"
+    ],
+    "deliveryHours": "Check local KFC app for store hours",
     "popularCombo": "Classic Chicken Sandwich Combo & Mac & Cheese",
     "taxRate": "7.00%",
     "taxDetails": "7.00% combined meals tax (6.25% Massachusetts state + 0.75% local Boston meals tax)",
-    "heroSubtitle": "Review KFC menu prices in Boston, Massachusetts for 2026. Find prices across Dorchester, Cambridge, and Quincy for crispy chicken sandwiches, tenders, and rich mac & cheese.",
+    "heroSubtitle": "Review KFC menu prices in Boston, Massachusetts for 2026. Find prices across Dorchester, Cambridge, and Quincy for crispy chicken sandwiches and combo meals.",
     "faqs": [
-      { "q": "What is the price of Mac & Cheese in Boston KFCs?", "a": "Individual homestyle Mac & Cheese is priced at $3.49, while a large side is $5.49 in Greater Boston." },
-      { "q": "Can college students near Cambridge and Boston get late delivery?", "a": "Yes, branches in Dorchester, Roxbury, and Medford offer delivery via DoorDash, Uber Eats, and the KFC App until 11:30 PM." },
-      { "q": "What is the sales tax on prepared meals in Boston, MA?", "a": "Dining out and takeout meals in Boston carry a 7.00% Massachusetts and local meals tax." }
+      {
+        "q": "What is the price of Mac & Cheese in Boston KFCs?",
+        "a": "Individual homestyle Mac & Cheese is priced at $3.49, while a large side is $5.49 in Greater Boston."
+      },
+      {
+        "q": "Can college students near Cambridge and Boston get late delivery?",
+        "a": "Yes, branches in Dorchester, Roxbury, and Medford offer delivery via DoorDash, Uber Eats, and the KFC App until 11:30 PM."
+      },
+      {
+        "q": "What is the sales tax on prepared meals in Boston, MA?",
+        "a": "Dining out and takeout meals in Boston carry a 7.00% Massachusetts and local meals tax."
+      }
     ]
   },
   {
@@ -311,17 +620,35 @@
     "name": "Austin, TX",
     "state": "Texas",
     "stateShort": "TX",
-    "outlets": "18+ Outlets",
-    "highlights": ["South Congress", "North Lamar", "Riverside Dr", "Round Rock", "Cedar Park", "Pflugerville", "Buda", "Kyle"],
-    "deliveryHours": "10:30 AM - 12:00 AM",
+    "outlets": "Metro Locations",
+    "highlights": [
+      "South Congress",
+      "North Lamar",
+      "Riverside Dr",
+      "Round Rock",
+      "Cedar Park",
+      "Pflugerville",
+      "Buda",
+      "Kyle"
+    ],
+    "deliveryHours": "Check local KFC app for store hours",
     "popularCombo": "Spicy Famous Bowl & 8 Pc Chicken Bucket",
     "taxRate": "8.25%",
     "taxDetails": "8.25% combined sales tax (6.25% Texas state + 2.0% City of Austin & transit tax)",
-    "heroSubtitle": "Current KFC menu prices in Austin, Texas for 2026. Discover student specials near UT Austin, drive-thru hours, and 8-piece family buckets across Travis and Williamson Counties.",
+    "heroSubtitle": "Current KFC menu prices in Austin, Texas for 2026. Discover student specials near UT Austin, drive-thru hours, and 8-piece family buckets across Travis County.",
     "faqs": [
-      { "q": "How much is an 8 Pc Bucket (chicken only) in Austin?", "a": "The 8 Pc chicken-only bucket (Original Recipe or Extra Crispy) is priced at $18.99 across Austin locations." },
-      { "q": "Where is the best KFC location for UT Austin students?", "a": "Students frequently order from North Lamar Blvd and Riverside Dr branches for quick pick-up and campus delivery." },
-      { "q": "What is the fast food sales tax in Austin, TX?", "a": "Restaurant purchases across Austin and Travis County carry an 8.25% sales tax rate." }
+      {
+        "q": "How much is an 8 Pc Bucket (chicken only) in Austin?",
+        "a": "The 8 Pc chicken-only bucket (Original Recipe or Extra Crispy) is priced at $17.99–$22.49 across Austin locations."
+      },
+      {
+        "q": "Where is the best KFC location for UT Austin students?",
+        "a": "Students frequently order from North Lamar Blvd and Riverside Dr branches for quick pick-up and campus delivery."
+      },
+      {
+        "q": "What is the fast food sales tax in Austin, TX?",
+        "a": "Restaurant purchases across Austin and Travis County carry an 8.25% sales tax rate."
+      }
     ]
   },
   {
@@ -329,17 +656,35 @@
     "name": "Columbus, OH",
     "state": "Ohio",
     "stateShort": "OH",
-    "outlets": "22+ Outlets",
-    "highlights": ["High St (Ohio State campus)", "Dublin", "Westerville", "Reynoldsburg", "Grove City", "Hilliard", "Upper Arlington", "Gahanna"],
-    "deliveryHours": "10:30 AM - 11:30 PM",
+    "outlets": "Metro Locations",
+    "highlights": [
+      "High St (Ohio State campus)",
+      "Dublin",
+      "Westerville",
+      "Reynoldsburg",
+      "Grove City",
+      "Hilliard",
+      "Upper Arlington",
+      "Gahanna"
+    ],
+    "deliveryHours": "Check local KFC app for store hours",
     "popularCombo": "4 Pc Tenders Box & Apple Pie Poppers",
     "taxRate": "7.50%",
     "taxDetails": "7.50% combined sales tax (5.75% Ohio state + 1.25% Franklin County + 0.5% COTA transit tax)",
     "heroSubtitle": "Complete KFC menu prices in Columbus, Ohio for 2026. Explore Ohio State campus locations, tenders big boxes, and warm apple pie poppers across Franklin County.",
     "faqs": [
-      { "q": "How much are Apple Pie Poppers in Columbus?", "a": "A 4-pack of warm Apple Pie Poppers with flaky crust and cinnamon apple filling is $2.99 in Columbus." },
-      { "q": "Is there a KFC near Ohio State University in Columbus?", "a": "Yes, the High St location serves Ohio State students and Buckeye fans with express mobile pickup and counter service." },
-      { "q": "What is the sales tax rate for KFC in Columbus, OH?", "a": "Fast food orders in Franklin County carry a combined 7.50% sales tax." }
+      {
+        "q": "How much are Apple Pie Poppers in Columbus?",
+        "a": "A 4-pack of warm Apple Pie Poppers with flaky crust and cinnamon apple filling is $2.99 in Columbus."
+      },
+      {
+        "q": "Is there a KFC near Ohio State University in Columbus?",
+        "a": "Yes, the High St location serves Ohio State students and Buckeye fans with express mobile pickup and counter service."
+      },
+      {
+        "q": "What is the sales tax rate for KFC in Columbus, OH?",
+        "a": "Fast food orders in Franklin County carry a combined 7.50% sales tax."
+      }
     ]
   },
   {
@@ -347,17 +692,35 @@
     "name": "Charlotte, NC",
     "state": "North Carolina",
     "stateShort": "NC",
-    "outlets": "24+ Outlets",
-    "highlights": ["South Blvd", "University City", "Independence Blvd", "Concord", "Gastonia", "Huntersville", "Matthews", "Pineville"],
-    "deliveryHours": "10:30 AM - 11:00 PM",
+    "outlets": "Metro Locations",
+    "highlights": [
+      "South Blvd",
+      "University City",
+      "Independence Blvd",
+      "Concord",
+      "Gastonia",
+      "Huntersville",
+      "Matthews",
+      "Pineville"
+    ],
+    "deliveryHours": "Check local KFC app for store hours",
     "popularCombo": "8 Pc Family Meal & Buttermilk Biscuits",
     "taxRate": "7.25%",
     "taxDetails": "7.25% combined sales tax (4.75% North Carolina state + 2.0% Mecklenburg County + 0.5% transit tax)",
-    "heroSubtitle": "Locate KFC menu prices in Charlotte, North Carolina for 2026. Browse Queen City branches, 8-piece family meals, and sweet tea across Mecklenburg and Cabarrus Counties.",
+    "heroSubtitle": "Locate KFC menu prices in Charlotte, North Carolina for 2026. Browse Queen City branches, 8-piece family meals, and sweet tea across Mecklenburg County.",
     "faqs": [
-      { "q": "What sides come with the 8 Pc Family Meal in Charlotte?", "a": "The 8 Pc Family Meal includes 2 large homestyle sides (such as Mashed Potatoes with Gravy and Coleslaw) plus 4 warm biscuits." },
-      { "q": "What is the price of the 8 Pc Family Meal in Charlotte, NC?", "a": "The 8 Pc Family Meal is standard at $24.99 across participating Charlotte locations." },
-      { "q": "What is the fast food sales tax in Charlotte, NC?", "a": "Fast food meals in Mecklenburg County carry a 7.25% combined sales tax rate." }
+      {
+        "q": "What sides come with the 8 Pc Family Meal in Charlotte?",
+        "a": "The 8 Pc Family Meal includes 2 large homestyle sides (such as Mashed Potatoes with Gravy and Coleslaw) plus 4 warm biscuits."
+      },
+      {
+        "q": "What is the price of the 8 Pc Family Meal in Charlotte, NC?",
+        "a": "The 8 Pc Family Meal is standard at $26.19–$31.99 across participating Charlotte locations."
+      },
+      {
+        "q": "What is the fast food sales tax in Charlotte, NC?",
+        "a": "Fast food meals in Mecklenburg County carry a 7.25% combined sales tax rate."
+      }
     ]
   },
   {
@@ -365,17 +728,35 @@
     "name": "Indianapolis, IN",
     "state": "Indiana",
     "stateShort": "IN",
-    "outlets": "20+ Outlets",
-    "highlights": ["Speedway", "Broad Ripple", "Greenwood", "Carmel", "Castleton", "Fishers", "Lawrence", "Plainfield"],
-    "deliveryHours": "10:30 AM - 11:00 PM",
+    "outlets": "Metro Locations",
+    "highlights": [
+      "Speedway",
+      "Broad Ripple",
+      "Greenwood",
+      "Carmel",
+      "Castleton",
+      "Fishers",
+      "Lawrence",
+      "Plainfield"
+    ],
+    "deliveryHours": "Check local KFC app for store hours",
     "popularCombo": "KFC Chicken Sandwich & 3 Pc Tenders Combo",
     "taxRate": "9.00%",
     "taxDetails": "9.00% combined food and beverage tax (7.0% Indiana state + 2.0% Marion County food & beverage tax)",
-    "heroSubtitle": "Check KFC menu prices in Indianapolis, Indiana for 2026. Find drive-thru hours, chicken sandwiches, and race day catering boxes in Speedway, Broad Ripple, and Carmel.",
+    "heroSubtitle": "Check KFC menu prices in Indianapolis, Indiana for 2026. Find drive-thru hours, chicken sandwiches, and race day catering boxes in Speedway and Carmel.",
     "faqs": [
-      { "q": "What is the price of the KFC Chicken Sandwich in Indianapolis?", "a": "The standalone KFC Chicken Sandwich is $5.99, while the full combo with fries and a medium drink averages $8.99 to $9.49." },
-      { "q": "Is KFC catering available near the Indianapolis Motor Speedway?", "a": "Yes, branches in Speedway and West 16th St fulfill 16-piece and 20-piece tenders boxes for race day tailgates and watch parties." },
-      { "q": "What is the food and beverage sales tax in Indianapolis / Marion County?", "a": "Prepared food orders in Indianapolis carry a 9.00% combined sales and dining tax." }
+      {
+        "q": "What is the price of the KFC Chicken Sandwich in Indianapolis?",
+        "a": "The standalone KFC Chicken Sandwich is $5.99, while the full combo with fries and a medium drink averages $8.99 to $9.49."
+      },
+      {
+        "q": "Is KFC catering available near the Indianapolis Motor Speedway?",
+        "a": "Yes, branches in Speedway and West 16th St fulfill 16-piece and 20-piece tenders boxes for race day tailgates and watch parties."
+      },
+      {
+        "q": "What is the food and beverage sales tax in Indianapolis / Marion County?",
+        "a": "Prepared food orders in Indianapolis carry a 9.00% combined sales and dining tax."
+      }
     ]
   },
   {
@@ -383,17 +764,35 @@
     "name": "Jacksonville, FL",
     "state": "Florida",
     "stateShort": "FL",
-    "outlets": "22+ Outlets",
-    "highlights": ["Beach Blvd", "Southside", "Arlington", "Orange Park", "Mandarin", "Northside", "San Marco", "Riverside"],
-    "deliveryHours": "10:30 AM - 11:30 PM",
+    "outlets": "Metro Locations",
+    "highlights": [
+      "Beach Blvd",
+      "Southside",
+      "Arlington",
+      "Orange Park",
+      "Mandarin",
+      "Northside",
+      "San Marco",
+      "Riverside"
+    ],
+    "deliveryHours": "Check local KFC app for store hours",
     "popularCombo": "12 Pc Family Feast & MTN DEW Sweet Lightning",
     "taxRate": "7.50%",
     "taxDetails": "7.50% combined sales tax (6.0% Florida state + 1.5% Duval County discretionary surtax)",
-    "heroSubtitle": "Explore KFC menu prices in Jacksonville, Florida for 2026. Find local prices across Beach Blvd, Southside, and Orange Park for 12-piece family feasts and Sweet Lightning.",
+    "heroSubtitle": "Explore KFC menu prices in Jacksonville, Florida for 2026. Find local prices across Beach Blvd, Southside, and Orange Park for 12-piece family feast buckets.",
     "faqs": [
-      { "q": "Can I order 12 Pc Family Meals in Jacksonville?", "a": "Yes, the 12 Pc Family Feast (12 pcs chicken, 3 large sides, 6 biscuits) is available for $33.99 across Jacksonville outlets." },
-      { "q": "Does KFC Jacksonville feature MTN DEW Sweet Lightning?", "a": "Yes, all official Jacksonville fountain stations offer the exclusive peach-honey flavored MTN DEW Sweet Lightning." },
-      { "q": "What is the sales tax on KFC in Jacksonville / Duval County?", "a": "Prepared food purchases in Duval County carry a combined 7.50% sales tax rate." }
+      {
+        "q": "Can I order 12 Pc Family Meals in Jacksonville?",
+        "a": "Yes, the 12 Pc Family Feast (12 pcs chicken, 3 large sides, 6 biscuits) is available for $34.79–$45.69–$53.99 across Jacksonville outlets."
+      },
+      {
+        "q": "Does KFC Jacksonville feature MTN DEW Sweet Lightning?",
+        "a": "Yes, all official Jacksonville fountain stations offer the exclusive peach-honey flavored MTN DEW Sweet Lightning."
+      },
+      {
+        "q": "What is the sales tax on KFC in Jacksonville / Duval County?",
+        "a": "Prepared food purchases in Duval County carry a combined 7.50% sales tax rate."
+      }
     ]
   }
 ]

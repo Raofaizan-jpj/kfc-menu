@@ -50,5 +50,29 @@
       "source": "/",
       "destination": "/index.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/city-multan.html",
+      "destination": "/cities",
+      "permanent": true
+    },
+    {
+      "source": "/city",
+      "has": [
+        {
+          "type": "query",
+          "key": "city",
+          "value": "jhelum"
+        }
+      ],
+      "destination": "/cities",
+      "permanent": true
+    },
+    {
+      "source": "/city",
+      "destination": "/cities",
+      "permanent": true
+    }
   ]
 }

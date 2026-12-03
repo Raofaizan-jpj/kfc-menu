@@ -1,5 +1,7 @@
 # KFC USA Menu & Prices (2026 Directory)
 
+> Last Updated: December 3, 2026
+
 > Comprehensive, independent consumer price directory, nutritional guide, and metropolitan outlet locator for Kentucky Fried Chicken (KFC) locations across the United States.
 
 ## Core Documentation & Taxonomy

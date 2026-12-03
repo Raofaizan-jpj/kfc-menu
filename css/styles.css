@@ -217,16 +217,17 @@ button, input, select, textarea {
 .nav-desktop {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.1rem;
   list-style: none;
 }
 
 .nav-desktop a {
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   color: var(--text-main);
   padding: 0.5rem 0;
   position: relative;
+  white-space: nowrap;
 }
 
 .nav-desktop a:hover,
@@ -367,14 +368,12 @@ button, input, select, textarea {
   position: relative;
   overflow: hidden;
   color: #FFFFFF;
-  height: 100vh;
-  height: 100dvh;
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: auto;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem 0;
+  padding: 2.75rem 0 2.5rem;
   background-color: #0A0A0A;
   box-sizing: border-box;
 }
@@ -2313,6 +2312,24 @@ button, input, select, textarea {
   }
   .modal-details-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1120px) {
+  .nav-desktop {
+    gap: 0.75rem;
+  }
+  .nav-desktop a {
+    font-size: 0.84rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .nav-desktop {
+    display: none;
+  }
+  .mobile-toggle {
+    display: inline-flex;
   }
 }
 

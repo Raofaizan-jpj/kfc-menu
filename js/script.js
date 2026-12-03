@@ -33,6 +33,8 @@
   };
 
   try {
+    const existingRobotsMeta = document.querySelector('meta[name="robots"]');
+    if (existingRobotsMeta && /noindex/i.test(existingRobotsMeta.getAttribute('content') || '')) return;
     const loc = window.location;
     let path = loc.pathname;
 
@@ -135,7 +137,7 @@ function setGlobalCurrency(curr) {
     if (item) {
       const modalPriceEl = openModalItem.querySelector('.modal-price-area');
       if (modalPriceEl) {
-        modalPriceEl.innerHTML = formatPriceHTML(item.price);
+        modalPriceEl.innerHTML = formatPriceHTML(item.price, item.priceRange);
       }
     }
   }
@@ -143,1269 +145,1468 @@ function setGlobalCurrency(curr) {
 
 // 2. Comprehensive 65+ Authentic USA KFC Menu Items
 const KFC_MENU_DATA = [
-  // === 1. SANDWICHES & COMBOS ===
-  {
-    id: "sandwich-classic",
-    name: "KFC Classic Chicken Sandwich",
-    category: "Burgers & Sandwiches",
-    price: 5.99,
-    badge: "Bestseller",
-    calories: "650 kcal",
-    servingSize: "1 Sandwich",
-    description: "An extra-crispy double-breaded chicken breast fillet topped with crinkle-cut thick pickles and Colonel's real mayo on a toasted buttery brioche bun.",
-    itemsIncluded: ["Extra Crispy Chicken Breast Fillet", "Thick Crinkle-Cut Pickles", "Colonel's Mayo", "Toasted Brioche Bun"],
-    image: "images/zinger_burger.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "sandwich-spicy",
-    name: "KFC Spicy Chicken Sandwich",
-    category: "Burgers & Sandwiches",
-    price: 5.99,
-    badge: "Fan Favorite",
-    calories: "650 kcal",
-    servingSize: "1 Sandwich",
-    description: "Extra-crispy chicken breast fillet packed with fiery heat, thick crinkle-cut pickles, and spicy sauce on a toasted buttery brioche bun.",
-    itemsIncluded: ["Spicy Extra Crispy Fillet", "Pickles", "Spicy Signature Sauce", "Toasted Brioche Bun"],
-    image: "images/zinger_burger.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "sandwich-classic-combo",
-    name: "KFC Classic Chicken Sandwich Combo",
-    category: "Combos",
-    price: 9.49,
-    badge: "Top Combo",
-    calories: "980 kcal",
-    servingSize: "1 Combo Meal",
-    description: "The classic KFC Chicken Sandwich served with a side of Secret Recipe Fries and a medium refreshing fountain beverage.",
-    itemsIncluded: ["1x Classic Chicken Sandwich", "1x Secret Recipe Fries (Individual)", "1x Medium Drink (20 oz)"],
-    image: "images/cat_combos.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "sandwich-spicy-combo",
-    name: "KFC Spicy Chicken Sandwich Combo",
-    category: "Combos",
-    price: 9.49,
-    badge: "Spicy Combo",
-    calories: "980 kcal",
-    servingSize: "1 Combo Meal",
-    description: "The fiery Spicy KFC Chicken Sandwich accompanied by Secret Recipe Fries and your choice of medium fountain drink.",
-    itemsIncluded: ["1x Spicy Chicken Sandwich", "1x Secret Recipe Fries", "1x Medium Fountain Drink"],
-    image: "images/cat_combos.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "sandwich-bacon-cheese",
-    name: "KFC Bacon & Cheese Chicken Sandwich",
-    category: "Burgers & Sandwiches",
-    price: 6.99,
-    badge: "Loaded",
-    calories: "740 kcal",
-    servingSize: "1 Sandwich",
-    description: "Crispy fried chicken breast fillet layered with savory hickory-smoked bacon, melted Monterey Jack cheese, pickles, and mayo on brioche.",
-    itemsIncluded: ["Crispy Fillet", "Smoked Bacon Strips", "Monterey Jack Cheese", "Pickles", "Mayo", "Brioche Bun"],
-    image: "images/mighty_zinger.jpg",
-    isPopular: false,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "sandwich-chicken-littles",
-    name: "KFC Chicken Little",
-    category: "Burgers & Sandwiches",
-    price: 2.79,
-    badge: "Best Value",
-    calories: "300 kcal",
-    servingSize: "1 Slider",
-    description: "An Extra Crispy chicken tender topped with pickles and creamy Colonel's mayo served on a warm sesame seed slider bun.",
-    itemsIncluded: ["1x Extra Crispy Tender", "Pickles", "Mayo", "Sesame Seed Slider Bun"],
-    image: "images/zinger_burger.jpg",
-    isPopular: false,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "deal-2-chicken-littles",
-    name: "2 Chicken Littles Value Deal",
-    category: "Deals & Offers",
-    price: 5.00,
-    badge: "Value Saver",
-    calories: "600 kcal",
-    servingSize: "2 Sliders",
-    description: "Two crispy Chicken Little sliders served hot and fresh. Perfect snack or quick bite on the go.",
-    itemsIncluded: ["2x Chicken Little Sandwiches"],
-    image: "images/zinger_burger.jpg",
-    isPopular: true,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: true
-  },
-
-  // === 2. FRIED CHICKEN (ORIGINAL RECIPE & EXTRA CRISPY) ===
-  {
-    id: "chicken-2pc-drum-thigh",
-    name: "2 Pc Drum & Thigh Chicken Combo",
-    category: "Combos",
-    price: 8.99,
-    badge: "Classic Meal",
-    calories: "780 kcal",
-    servingSize: "1 Person",
-    description: "Two pieces of iconic fried chicken (Drumstick & Thigh in Original Recipe or Extra Crispy), 1 individual side, 1 warm buttermilk biscuit, and a medium drink.",
-    itemsIncluded: ["2x Chicken Pieces (Drum & Thigh)", "1x Individual Side", "1x Buttermilk Biscuit", "1x Medium Drink"],
-    image: "images/fried_chicken.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "chicken-3pc-meal",
-    name: "3 Pc Chicken Combo (Breast, Thigh & Drum)",
-    category: "Combos",
-    price: 10.99,
-    badge: "Hearty Meal",
-    calories: "1050 kcal",
-    servingSize: "1 Person",
-    description: "Three pieces of world-famous chicken (variety cut), paired with 1 individual side, 1 warm buttermilk biscuit, and a medium fountain beverage.",
-    itemsIncluded: ["3x Chicken Pieces", "1x Individual Side", "1x Warm Biscuit", "1x Medium Drink"],
-    image: "images/fried_chicken.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "chicken-4pc-meal",
-    name: "4 Pc Half Chicken Combo",
-    category: "Combos",
-    price: 12.99,
-    badge: "Hungry Man",
-    calories: "1350 kcal",
-    servingSize: "1 Person",
-    description: "Four piece fried chicken combo including breast, thigh, drumstick, and wing, plus 1 individual side, 1 buttermilk biscuit, and a medium drink.",
-    itemsIncluded: ["4x Fried Chicken Pieces (Half Bird)", "1x Individual Side", "1x Biscuit", "1x Medium Drink"],
-    image: "images/fried_chicken.jpg",
-    isPopular: false,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "chicken-1pc-breast",
-    name: "1 Pc Fried Chicken Breast (A La Carte)",
-    category: "Fried Chicken",
-    price: 3.99,
-    badge: "Signature",
-    calories: "390 kcal",
-    servingSize: "1 Breast Piece",
-    description: "One large juicy fried chicken breast prepared with the secret 11 herbs and spices (Original Recipe) or double-breaded Extra Crispy.",
-    itemsIncluded: ["1x Fried Chicken Breast"],
-    image: "images/fried_chicken.jpg",
-    isPopular: false,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "chicken-1pc-thigh",
-    name: "1 Pc Fried Chicken Thigh (A La Carte)",
-    category: "Fried Chicken",
-    price: 2.99,
-    badge: "Juicy Dark",
-    calories: "290 kcal",
-    servingSize: "1 Thigh Piece",
-    description: "Succulent, tender dark meat chicken thigh seasoned to perfection.",
-    itemsIncluded: ["1x Fried Chicken Thigh"],
-    image: "images/fried_chicken.jpg",
-    isPopular: false,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "chicken-1pc-drum",
-    name: "1 Pc Fried Chicken Drumstick",
-    category: "Fried Chicken",
-    price: 2.49,
-    badge: "Snack Piece",
-    calories: "130 kcal",
-    servingSize: "1 Drumstick",
-    description: "Classic fried drumstick hand-breaded and cooked fresh.",
-    itemsIncluded: ["1x Chicken Drumstick"],
-    image: "images/fried_chicken.jpg",
-    isPopular: false,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-
-  // === 3. TENDERS & SAUCY NUGGETS ===
-  {
-    id: "tenders-3pc-combo",
-    name: "3 Pc Hand-Breaded Tenders Combo",
-    category: "Combos",
-    price: 8.99,
-    badge: "Top Seller",
-    calories: "840 kcal",
-    servingSize: "1 Person",
-    description: "Three extra crispy 100% white meat chicken tenders, 1 dipping sauce of choice, Secret Recipe Fries, 1 biscuit, and a medium drink.",
-    itemsIncluded: ["3x Extra Crispy Tenders", "1x Dipping Sauce", "1x Secret Recipe Fries", "1x Biscuit", "1x Medium Drink"],
-    image: "images/chicken_tenders.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "tenders-5pc-combo",
-    name: "5 Pc Hand-Breaded Tenders Combo",
-    category: "Combos",
-    price: 11.49,
-    badge: "Big Eater",
-    calories: "1120 kcal",
-    servingSize: "1 Person",
-    description: "Five extra-crispy chicken tenders, 2 dipping sauces, individual side, warm buttermilk biscuit, and a medium drink.",
-    itemsIncluded: ["5x Extra Crispy Tenders", "2x Dipping Sauces", "1x Secret Recipe Fries", "1x Biscuit", "1x Medium Drink"],
-    image: "images/chicken_tenders.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "tenders-4pc-box",
-    name: "4 Pc Tenders Big Box Meal",
-    category: "Signature Boxes",
-    price: 12.49,
-    badge: "Big Box",
-    calories: "1280 kcal",
-    servingSize: "1 Person",
-    description: "Four crispy tenders, 2 dipping sauces, 2 individual sides (e.g. Mashed Potatoes & Fries), 1 biscuit, and a medium drink.",
-    itemsIncluded: ["4x Crispy Tenders", "2x Dipping Sauces", "2x Individual Sides", "1x Biscuit", "1x Medium Drink"],
-    image: "images/signature_box.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "box-sandwich-meal",
-    name: "KFC Chicken Sandwich Big Box Meal",
-    category: "Signature Boxes",
-    price: 12.99,
-    badge: "Loaded Box",
-    calories: "1350 kcal",
-    servingSize: "1 Person",
-    description: "KFC Classic or Spicy Chicken Sandwich, 1 Extra Crispy Tender, 1 dipping sauce, individual fries, warm buttermilk biscuit, and a medium fountain drink.",
-    itemsIncluded: ["1x KFC Chicken Sandwich", "1x Extra Crispy Tender", "1x Secret Recipe Fries", "1x Biscuit", "1x Medium Drink"],
-    image: "images/signature_box.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "box-2pc-chicken-meal",
-    name: "2 Pc Drum & Thigh Big Box Meal",
-    category: "Signature Boxes",
-    price: 11.99,
-    badge: "Variety Box",
-    calories: "1220 kcal",
-    servingSize: "1 Person",
-    description: "Two pieces of fried chicken (Drumstick & Thigh), 1 Extra Crispy Tender, individual mashed potatoes with gravy, 1 biscuit, and a medium drink.",
-    itemsIncluded: ["2x Fried Chicken (Drum & Thigh)", "1x Crispy Tender", "1x Mashed Potatoes & Gravy", "1x Biscuit", "1x Medium Drink"],
-    image: "images/signature_box.jpg",
-    isPopular: true,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "nuggets-8pc",
-    name: "8 Pc 100% White Meat Nuggets",
-    category: "Fried Chicken",
-    price: 5.49,
-    badge: "100% White Meat",
-    calories: "280 kcal",
-    servingSize: "8 Nuggets",
-    description: "Eight hand-breaded 100% white meat nuggets seasoned with the Colonel's 11 herbs & spices. Includes 1 dipping sauce.",
-    itemsIncluded: ["8x Hand-Breaded Nuggets", "1x Dipping Sauce"],
-    image: "images/chicken_nuggets.jpg",
-    isPopular: true,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "nuggets-12pc",
-    name: "12 Pc 100% White Meat Nuggets",
-    category: "Fried Chicken",
-    price: 7.99,
-    badge: "Great Value",
-    calories: "420 kcal",
-    servingSize: "12 Nuggets",
-    description: "Twelve hand-breaded chicken nuggets served with your choice of 2 signature dipping sauces.",
-    itemsIncluded: ["12x Hand-Breaded Nuggets", "2x Dipping Sauces"],
-    image: "images/chicken_nuggets.jpg",
-    isPopular: true,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "saucy-nuggets-honey-bbq",
-    name: "10 Pc Honey BBQ Saucy Nuggets",
-    category: "Fried Chicken",
-    price: 6.99,
-    badge: "Sweet & Smoky",
-    calories: "490 kcal",
-    servingSize: "10 Sauced Nuggets",
-    description: "Ten crispy white-meat nuggets tossed in sweet, tangy Honey BBQ sauce with hints of brown sugar and smoke.",
-    itemsIncluded: ["10x Saucy Nuggets in Honey BBQ"],
-    image: "images/kfc_saucy_nuggets.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "saucy-nuggets-korean-bbq",
-    name: "10 Pc Korean BBQ Saucy Nuggets",
-    category: "Fried Chicken",
-    price: 6.99,
-    badge: "Umami Sweet",
-    calories: "510 kcal",
-    servingSize: "10 Sauced Nuggets",
-    description: "Ten hand-breaded nuggets glazed in savory Korean BBQ sauce with soy, garlic, sesame, and chili kick.",
-    itemsIncluded: ["10x Saucy Nuggets in Korean BBQ"],
-    image: "images/kfc_saucy_nuggets.jpg",
-    isPopular: false,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "saucy-nuggets-mango-habanero",
-    name: "10 Pc Mango Habanero Saucy Nuggets",
-    category: "Fried Chicken",
-    price: 6.99,
-    badge: "Sweet Heat",
-    calories: "500 kcal",
-    servingSize: "10 Sauced Nuggets",
-    description: "Ten crispy nuggets generously tossed in fiery habanero pepper and tropical mango glaze.",
-    itemsIncluded: ["10x Saucy Nuggets in Mango Habanero"],
-    image: "images/kfc_saucy_nuggets.jpg",
-    isPopular: false,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-
-  // === 4. POT PIES & FAMOUS BOWLS ===
-  {
-    id: "bowl-famous",
-    name: "KFC Famous Bowl",
-    category: "Combos",
-    price: 6.99,
-    badge: "All-Time Icon",
-    calories: "720 kcal",
-    servingSize: "1 Bowl",
-    description: "Creamy mashed potatoes layered with sweet corn, crispy bite-sized nuggets, roasted brown gravy, and a shredded three-cheese blend.",
-    itemsIncluded: ["Mashed Potatoes", "Sweet Corn", "Crispy Chicken Nuggets", "Brown Gravy", "3-Cheese Blend"],
-    image: "images/kfc_famous_bowl.jpg",
-    isPopular: true,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "bowl-spicy-famous",
-    name: "KFC Spicy Famous Bowl",
-    category: "Combos",
-    price: 7.29,
-    badge: "Spicy Twist",
-    calories: "750 kcal",
-    servingSize: "1 Bowl",
-    description: "The Famous Bowl kicked up a notch with fiery Nashville Hot sauce drizzled over crispy nuggets and mashed potatoes.",
-    itemsIncluded: ["Mashed Potatoes", "Sweet Corn", "Crispy Nuggets", "Spicy Drizzle", "Gravy", "Cheese"],
-    image: "images/kfc_famous_bowl.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "pot-pie-classic",
-    name: "KFC Chunky Chicken Pot Pie",
-    category: "Combos",
-    price: 6.99,
-    badge: "Comfort Food",
-    calories: "720 kcal",
-    servingSize: "1 Pot Pie",
-    description: "Tender shredded chicken, diced potatoes, green peas, and carrots in a rich savory cream sauce under a golden flaky crust.",
-    itemsIncluded: ["Flaky Golden Crust", "Shredded Chicken", "Diced Vegetables", "Creamy Veloute Sauce"],
-    image: "images/kfc_pot_pie.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-
-  // === 5. FAMILY MEALS & BUCKETS ===
-  {
-    id: "family-8pc-meal",
-    name: "8 Pc Family Chicken Meal",
-    category: "Family Deals",
-    price: 24.99,
-    badge: "Family Classic",
-    calories: "2850 kcal",
-    servingSize: "3-4 People",
-    description: "8 pieces of world-famous chicken (Original Recipe or Extra Crispy), 2 large homestyle sides of choice, and 4 warm buttermilk biscuits.",
-    itemsIncluded: ["8x Chicken Pieces (2 Breasts, 2 Thighs, 2 Drums, 2 Wings)", "2x Large Sides", "4x Buttermilk Biscuits"],
-    image: "images/family_bucket.jpg",
-    isPopular: true,
-    isBestValue: true,
-    isFamilyMeal: true,
-    isDeal: false
-  },
-  {
-    id: "family-8pc-bucket-only",
-    name: "8 Pc Chicken Bucket (Chicken Only)",
-    category: "Family Deals",
-    price: 18.99,
-    badge: "Bucket Deal",
-    calories: "2100 kcal",
-    servingSize: "3-4 People",
-    description: "8 pieces of fresh, hand-breaded chicken cooked in the secret 11 herbs & spices recipe or Extra Crispy.",
-    itemsIncluded: ["8x Freshly Fried Chicken Pieces"],
-    image: "images/bucket_pieces.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: true,
-    isDeal: false
-  },
-  {
-    id: "family-12pc-meal",
-    name: "12 Pc Family Feast Meal",
-    category: "Family Deals",
-    price: 33.99,
-    badge: "Feast Saver",
-    calories: "4200 kcal",
-    servingSize: "5-6 People",
-    description: "12 pieces of fried chicken, 3 large homestyle sides, and 6 warm buttermilk biscuits. Perfect for family dinner nights.",
-    itemsIncluded: ["12x Fried Chicken Pieces", "3x Large Sides", "6x Warm Buttermilk Biscuits"],
-    image: "images/family_festival.jpg",
-    isPopular: true,
-    isBestValue: true,
-    isFamilyMeal: true,
-    isDeal: false
-  },
-  {
-    id: "family-12pc-bucket-only",
-    name: "12 Pc Chicken Bucket (Chicken Only)",
-    category: "Family Deals",
-    price: 25.99,
-    badge: "Crowd Favorite",
-    calories: "3150 kcal",
-    servingSize: "5-6 People",
-    description: "12 pieces of crispy, juicy fried chicken in a classic KFC bucket.",
-    itemsIncluded: ["12x Fried Chicken Pieces"],
-    image: "images/bucket_pieces.jpg",
-    isPopular: false,
-    isBestValue: false,
-    isFamilyMeal: true,
-    isDeal: false
-  },
-  {
-    id: "family-16pc-meal",
-    name: "16 Pc Mega Family Feast",
-    category: "Family Deals",
-    price: 41.99,
-    badge: "Mega Party",
-    calories: "5600 kcal",
-    servingSize: "7-8 People",
-    description: "16 pieces of crispy chicken, 4 large homestyle sides, and 8 warm buttermilk biscuits. Feeds the entire crew.",
-    itemsIncluded: ["16x Fried Chicken Pieces", "4x Large Homestyle Sides", "8x Warm Buttermilk Biscuits"],
-    image: "images/family_festival.jpg",
-    isPopular: false,
-    isBestValue: true,
-    isFamilyMeal: true,
-    isDeal: false
-  },
-  {
-    id: "family-12pc-tenders-meal",
-    name: "12 Pc Extra Crispy Tenders Family Meal",
-    category: "Family Deals",
-    price: 28.99,
-    badge: "Tenders Feast",
-    calories: "3400 kcal",
-    servingSize: "4-5 People",
-    description: "12 hand-breaded crispy tenders, 4 dipping sauces, 2 large sides, and 4 warm biscuits.",
-    itemsIncluded: ["12x Crispy Tenders", "4x Dipping Sauces", "2x Large Sides", "4x Biscuits"],
-    image: "images/chicken_tenders.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: true,
-    isDeal: false
-  },
-  {
-    id: "deal-taste-of-kfc-20",
-    name: "$20 Taste of KFC Meal Deal",
-    category: "Deals & Offers",
-    price: 20.00,
-    badge: "$20 Value Deal",
-    calories: "2700 kcal",
-    servingSize: "4 People",
-    description: "6 pieces of chicken (2 drums, 2 thighs, 1 breast, 1 wing), 4 individual sides, and 4 warm biscuits for just $20.",
-    itemsIncluded: ["6x Fried Chicken Pieces", "4x Individual Sides", "4x Buttermilk Biscuits"],
-    image: "images/box_duo.jpg",
-    isPopular: true,
-    isBestValue: true,
-    isFamilyMeal: true,
-    isDeal: true
-  },
-
-  // === 6. SIDES & EXTRAS ===
-  {
-    id: "side-secret-fries",
-    name: "Secret Recipe Fries",
-    category: "Snacks & Sides",
-    price: 3.29,
-    badge: "Signature Side",
-    calories: "320 kcal",
-    servingSize: "Individual / Regular",
-    description: "Crispy cut potatoes seasoned with a signature blend of herbs and spices for an unmatched flavor and crunch.",
-    itemsIncluded: ["Individual Portion Seasoned Fries"],
-    image: "images/crispy_fries.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "side-mashed-potatoes-gravy",
-    name: "Mashed Potatoes with Brown Gravy",
-    category: "Snacks & Sides",
-    price: 3.29,
-    badge: "Iconic",
-    calories: "130 kcal",
-    servingSize: "Individual Bowl",
-    description: "Smooth, buttery whipped mashed potatoes drenched in the Colonel's famous roasted savory brown gravy.",
-    itemsIncluded: ["1x Creamy Mashed Potatoes with Gravy"],
-    image: "images/kfc_mashed_potatoes.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "side-coleslaw",
-    name: "Creamy Coleslaw",
-    category: "Snacks & Sides",
-    price: 3.19,
-    badge: "Fresh & Crisp",
-    calories: "170 kcal",
-    servingSize: "Individual Cup",
-    description: "Fresh, crisp shredded cabbage and diced carrots tossed in KFC's signature creamy sweet dressing.",
-    itemsIncluded: ["1x Cup Fresh Creamy Coleslaw"],
-    image: "images/kfc_coleslaw.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "side-biscuit-single",
-    name: "Warm Buttermilk Biscuit (1 Pc)",
-    category: "Snacks & Sides",
-    price: 1.29,
-    badge: "Flaky & Warm",
-    calories: "180 kcal",
-    servingSize: "1 Biscuit",
-    description: "Warm, golden, flaky buttermilk biscuit with butter spread and honey sauce packet.",
-    itemsIncluded: ["1x Buttermilk Biscuit", "1x Honey Sauce / Butter"],
-    image: "images/buttermilk_biscuits.jpg",
-    isPopular: true,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "side-biscuits-4pc",
-    name: "Buttermilk Biscuits (4 Pcs)",
-    category: "Snacks & Sides",
-    price: 4.49,
-    badge: "Pack of 4",
-    calories: "720 kcal",
-    servingSize: "4 Biscuits",
-    description: "Four freshly baked flaky buttermilk biscuits with honey and butter.",
-    itemsIncluded: ["4x Warm Buttermilk Biscuits"],
-    image: "images/buttermilk_biscuits.jpg",
-    isPopular: false,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "side-mac-cheese",
-    name: "Mac & Cheese",
-    category: "Snacks & Sides",
-    price: 3.69,
-    badge: "Cheesy",
-    calories: "280 kcal",
-    servingSize: "Individual Cup",
-    description: "Elbow macaroni enveloped in a rich, creamy cheddar cheese sauce.",
-    itemsIncluded: ["1x Individual Mac & Cheese Cup"],
-    image: "images/kfc_mac_cheese.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "side-sweet-corn",
-    name: "Sweet Whole Kernel Corn",
-    category: "Snacks & Sides",
-    price: 3.29,
-    badge: "Sweet & Tender",
-    calories: "100 kcal",
-    servingSize: "Individual Cup",
-    description: "Sweet, juicy tender golden corn kernels lightly buttered.",
-    itemsIncluded: ["1x Cup Sweet Kernel Corn"],
-    image: "images/cat_snacks.jpg",
-    isPopular: false,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "side-large-gravy",
-    name: "Colonel's Signature Brown Gravy (Large)",
-    category: "Snacks & Sides",
-    price: 2.99,
-    badge: "Savory Dip",
-    calories: "120 kcal",
-    servingSize: "Large Cup",
-    description: "A large cup of warm, savory roasted chicken brown gravy for dipping tenders, biscuits, and fries.",
-    itemsIncluded: ["1x Large Gravy Cup"],
-    image: "images/kfc_mashed_potatoes.jpg",
-    isPopular: false,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-
-  // === 7. DESSERTS ===
-  {
-    id: "dessert-apple-pie-poppers",
-    name: "Apple Pie Poppers (4 Pcs)",
-    category: "Desserts",
-    price: 2.99,
-    badge: "Warm & Crispy",
-    calories: "340 kcal",
-    servingSize: "4 Poppers",
-    description: "Crispy, flaky puff pastry poppers filled with warm spiced apple pie filling and dusted with cinnamon sugar.",
-    itemsIncluded: ["4x Warm Apple Pie Poppers"],
-    image: "images/chocolate_dessert.jpg",
-    isPopular: true,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "dessert-cake-choc-chip",
-    name: "KFC Chocolate Chip Mini Cake",
-    category: "Desserts",
-    price: 3.49,
-    badge: "Sweet Treat",
-    calories: "300 kcal",
-    servingSize: "1 Mini Cake",
-    description: "Warm individual chocolate chip cake with melted chocolate drizzle.",
-    itemsIncluded: ["1x Chocolate Chip Cake"],
-    image: "images/chocolate_dessert.jpg",
-    isPopular: false,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "dessert-cookies-3pc",
-    name: "Chocolate Chip Cookies (3 Pcs)",
-    category: "Desserts",
-    price: 2.49,
-    badge: "Fresh Baked",
-    calories: "420 kcal",
-    servingSize: "3 Cookies",
-    description: "Three soft-baked chocolate chip cookies loaded with rich semi-sweet chocolate morsels.",
-    itemsIncluded: ["3x Chocolate Chip Cookies"],
-    image: "images/chocolate_dessert.jpg",
-    isPopular: false,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-
-  // === 8. BEVERAGES ===
-  {
-    id: "drink-mtn-dew-sweet-lightning",
-    name: "MTN DEW Sweet Lightning (Medium)",
-    category: "Beverages",
-    price: 2.69,
-    badge: "KFC Exclusive",
-    calories: "220 kcal",
-    servingSize: "20 oz Drink",
-    description: "KFC exclusive Mountain Dew flavor with sweet peach and honey notes, formulated to pair with fried chicken.",
-    itemsIncluded: ["1x 20 oz Fountain Drink"],
-    image: "images/kfc_krushers_drinks.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "drink-pepsi-medium",
-    name: "Pepsi Cola Fountain Drink (Medium)",
-    category: "Beverages",
-    price: 2.69,
-    badge: "Classic Refresh",
-    calories: "250 kcal",
-    servingSize: "20 oz Drink",
-    description: "Chilled, ice-cold fountain Pepsi cola.",
-    itemsIncluded: ["1x 20 oz Fountain Drink"],
-    image: "images/kfc_krushers_drinks.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "drink-sweet-tea",
-    name: "Southern Sweet Iced Tea",
-    category: "Beverages",
-    price: 2.69,
-    badge: "Southern Style",
-    calories: "180 kcal",
-    servingSize: "20 oz Cup",
-    description: "Freshly brewed iced black tea sweetened southern style.",
-    itemsIncluded: ["1x 20 oz Sweet Tea"],
-    image: "images/kfc_krushers_drinks.jpg",
-    isPopular: false,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "drink-lemonade",
-    name: "Colonel's Lemonade",
-    category: "Beverages",
-    price: 2.89,
-    badge: "Tangy & Sweet",
-    calories: "200 kcal",
-    servingSize: "20 oz Cup",
-    description: "Refreshing, crisp lemonade made with real lemon juice.",
-    itemsIncluded: ["1x 20 oz Lemonade"],
-    image: "images/kfc_krushers_drinks.jpg",
-    isPopular: false,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-
-  // === 9. NEW AUTHENTIC KFC USA ADDITIONS ===
-  // --- KFC Chicken Wraps & Combos ---
-  {
-    id: "wrap-classic",
-    name: "KFC Classic Chicken Wrap",
-    category: "Burgers & Sandwiches",
-    price: 3.49,
-    badge: "Fan Favorite",
-    calories: "370 kcal",
-    servingSize: "1 Wrap",
-    description: "An Extra Crispy hand-breaded chicken tender, crunchy pickles, and Colonel's creamy real mayo wrapped in a warm toasted flour tortilla.",
-    itemsIncluded: ["1x Extra Crispy Chicken Tender", "Thick Crinkle-Cut Pickles", "Colonel's Mayo", "Warm Flour Tortilla"],
-    image: "images/chicken_wrap.jpg",
-    isPopular: true,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "wrap-spicy-slaw",
-    name: "KFC Spicy Slaw Chicken Wrap",
-    category: "Burgers & Sandwiches",
-    price: 3.49,
-    badge: "Spicy Crunch",
-    calories: "390 kcal",
-    servingSize: "1 Wrap",
-    description: "An Extra Crispy chicken tender topped with KFC's signature creamy coleslaw, spicy sauce, and pickles wrapped in a toasted flour tortilla.",
-    itemsIncluded: ["1x Extra Crispy Tender", "Creamy Coleslaw", "Spicy Signature Sauce", "Pickles", "Toasted Flour Tortilla"],
-    image: "images/chicken_wrap.jpg",
-    isPopular: true,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "wrap-mac-cheese",
-    name: "KFC Mac & Cheese Chicken Wrap",
-    category: "Burgers & Sandwiches",
-    price: 3.49,
-    badge: "Cheesy Favorite",
-    calories: "400 kcal",
-    servingSize: "1 Wrap",
-    description: "An Extra Crispy chicken tender topped with rich cheddar Mac & Cheese and a shredded three-cheese blend wrapped in a warm tortilla.",
-    itemsIncluded: ["1x Extra Crispy Tender", "Cheddar Mac & Cheese", "Three-Cheese Blend", "Warm Flour Tortilla"],
-    image: "images/chicken_wrap.jpg",
-    isPopular: false,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "wrap-honey-bbq",
-    name: "KFC Honey BBQ Chicken Wrap",
-    category: "Burgers & Sandwiches",
-    price: 3.49,
-    badge: "Sweet & Tangy",
-    calories: "380 kcal",
-    servingSize: "1 Wrap",
-    description: "An Extra Crispy chicken tender smothered in sweet Honey BBQ sauce with crunchy pickles and mayo in a warm toasted tortilla.",
-    itemsIncluded: ["1x Extra Crispy Tender", "Sweet Honey BBQ Sauce", "Pickles", "Mayo", "Toasted Tortilla"],
-    image: "images/chicken_wrap.jpg",
-    isPopular: false,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "combo-2-wraps",
-    name: "KFC 2 Wraps Combo Meal",
-    category: "Combos",
-    price: 8.99,
-    badge: "Value Combo",
-    calories: "980 kcal",
-    servingSize: "1 Combo Meal",
-    description: "Your choice of any 2 KFC Chicken Wraps served with individual Secret Recipe Fries and a refreshing medium fountain drink.",
-    itemsIncluded: ["2x KFC Chicken Wraps of Choice", "1x Secret Recipe Fries", "1x Medium Fountain Drink"],
-    image: "images/cat_combos.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-
-  // --- Fried Chicken Cuts & Tenders Packs ---
-  {
-    id: "chicken-1pc-wing",
-    name: "1 Pc Fried Chicken Whole Wing (A La Carte)",
-    category: "Fried Chicken",
-    price: 2.19,
-    badge: "Crispy Wing",
-    calories: "130 kcal",
-    servingSize: "1 Whole Wing",
-    description: "Golden crispy fried chicken whole wing prepared with Original Recipe 11 herbs & spices or Extra Crispy double breading.",
-    itemsIncluded: ["1x Fried Chicken Whole Wing"],
-    image: "images/hot_wings.jpg",
-    isPopular: false,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "chicken-2pc-breast-wing",
-    name: "2 Pc Breast & Wing Chicken Combo",
-    category: "Combos",
-    price: 9.49,
-    badge: "White Meat Combo",
-    calories: "890 kcal",
-    servingSize: "1 Person",
-    description: "Two pieces of 100% white meat fried chicken (Breast & Wing), paired with 1 individual side, 1 warm buttermilk biscuit, and a medium fountain drink.",
-    itemsIncluded: ["1x Chicken Breast", "1x Chicken Wing", "1x Individual Side", "1x Buttermilk Biscuit", "1x Medium Drink"],
-    image: "images/fried_chicken.jpg",
-    isPopular: false,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "tenders-8pc-alacarte",
-    name: "8 Pc Hand-Breaded Tenders (A La Carte)",
-    category: "Fried Chicken",
-    price: 14.99,
-    badge: "Tenders Pack",
-    calories: "1080 kcal",
-    servingSize: "2-3 People",
-    description: "Eight hand-breaded extra crispy 100% white meat chicken tenders served with your choice of 3 signature dipping sauces.",
-    itemsIncluded: ["8x Extra Crispy Tenders", "3x Dipping Sauces"],
-    image: "images/chicken_tenders.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "tenders-16pc-bucket-only",
-    name: "16 Pc Extra Crispy Tenders Bucket",
-    category: "Family Deals",
-    price: 26.99,
-    badge: "Mega Tenders",
-    calories: "2160 kcal",
-    servingSize: "4-6 People",
-    description: "A full party bucket of 16 extra-crispy hand-breaded chicken tenders served with 6 dipping sauces of your choice.",
-    itemsIncluded: ["16x Extra Crispy Tenders", "6x Dipping Sauces"],
-    image: "images/chicken_tenders.jpg",
-    isPopular: false,
-    isBestValue: true,
-    isFamilyMeal: true,
-    isDeal: false
-  },
-
-  // --- Nuggets & Saucy Nuggets ---
-  {
-    id: "nuggets-5pc",
-    name: "5 Pc 100% White Meat Nuggets",
-    category: "Fried Chicken",
-    price: 3.99,
-    badge: "Snack Pack",
-    calories: "180 kcal",
-    servingSize: "5 Nuggets",
-    description: "Five hand-breaded white meat nuggets seasoned with the Colonel's 11 herbs & spices. Includes 1 dipping sauce.",
-    itemsIncluded: ["5x White Meat Nuggets", "1x Dipping Sauce"],
-    image: "images/chicken_nuggets.jpg",
-    isPopular: false,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "nuggets-20pc",
-    name: "20 Pc 100% White Meat Nuggets",
-    category: "Fried Chicken",
-    price: 12.49,
-    badge: "Party Size",
-    calories: "700 kcal",
-    servingSize: "3-4 People",
-    description: "Twenty crispy hand-breaded nuggets served with 4 dipping sauces. Ideal for sharing.",
-    itemsIncluded: ["20x Hand-Breaded Nuggets", "4x Dipping Sauces"],
-    image: "images/chicken_nuggets.jpg",
-    isPopular: true,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "saucy-nuggets-5pc-honey-bbq",
-    name: "5 Pc Honey BBQ Saucy Nuggets",
-    category: "Fried Chicken",
-    price: 4.49,
-    badge: "Saucy Snack",
-    calories: "250 kcal",
-    servingSize: "5 Sauced Nuggets",
-    description: "Five crispy white meat nuggets tossed in sweet Honey BBQ sauce with hints of brown sugar and hickory smoke.",
-    itemsIncluded: ["5x Saucy Nuggets in Honey BBQ"],
-    image: "images/chicken_nuggets.jpg",
-    isPopular: false,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "saucy-nuggets-20pc",
-    name: "20 Pc Saucy Nuggets Variety",
-    category: "Fried Chicken",
-    price: 13.99,
-    badge: "Saucy Party",
-    calories: "980 kcal",
-    servingSize: "3-4 People",
-    description: "Twenty crispy white-meat nuggets tossed in your choice of Honey BBQ, Korean BBQ, or Mango Habanero glaze.",
-    itemsIncluded: ["20x Saucy Nuggets in Selected Glaze"],
-    image: "images/chicken_nuggets.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-
-  // --- Specialty Bowls ---
-  {
-    id: "bowl-smashd-potato",
-    name: "KFC Smash'd Potato Bowl",
-    category: "Combos",
-    price: 3.49,
-    badge: "Value Innovation",
-    calories: "520 kcal",
-    servingSize: "1 Bowl",
-    description: "Creamy mashed potatoes topped with crispy Secret Recipe Fries, warm cheese sauce, savory bacon crumbles, and melted three-cheese blend.",
-    itemsIncluded: ["Mashed Potatoes", "Secret Recipe Fries", "Warm Cheddar Cheese Sauce", "Bacon Crumbles", "Three-Cheese Blend"],
-    image: "images/kfc_famous_bowl.jpg",
-    isPopular: true,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "bowl-smashd-with-nuggets",
-    name: "KFC Smash'd Potato Bowl with Nuggets",
-    category: "Combos",
-    price: 5.49,
-    badge: "Loaded Meal",
-    calories: "760 kcal",
-    servingSize: "1 Loaded Bowl",
-    description: "The Smash'd Potato Bowl topped with hand-breaded crispy chicken nuggets, warm cheese sauce, bacon crumbles, and melted cheese.",
-    itemsIncluded: ["Crispy Nuggets", "Mashed Potatoes", "Secret Recipe Fries", "Cheese Sauce", "Bacon Crumbles", "3-Cheese Blend"],
-    image: "images/kfc_famous_bowl.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "bowl-mac-cheese",
-    name: "KFC Mac & Cheese Bowl",
-    category: "Combos",
-    price: 6.49,
-    badge: "Cheesy Comfort",
-    calories: "710 kcal",
-    servingSize: "1 Bowl",
-    description: "Rich cheddar Mac & Cheese layered with crispy hand-breaded nuggets and topped with a savory three-cheese blend.",
-    itemsIncluded: ["Cheddar Mac & Cheese", "Crispy Chicken Nuggets", "Three-Cheese Blend"],
-    image: "images/kfc_mac_cheese.jpg",
-    isPopular: false,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-
-  // --- Taste of KFC Deals & Mega Buckets ---
-  {
-    id: "deal-taste-of-kfc-2pc",
-    name: "$4.99 Taste of KFC 2 Pc Meal Deal",
-    category: "Deals & Offers",
-    price: 4.99,
-    badge: "$4.99 Deal",
-    calories: "690 kcal",
-    servingSize: "1 Person",
-    description: "Two pieces of fried chicken (1 Drumstick & 1 Thigh), 1 individual side of creamy mashed potatoes with gravy, and 1 warm buttermilk biscuit.",
-    itemsIncluded: ["2x Fried Chicken Pieces (Drum & Thigh)", "1x Mashed Potatoes with Gravy", "1x Buttermilk Biscuit"],
-    image: "images/box_wow.jpg",
-    isPopular: true,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: true
-  },
-  {
-    id: "deal-taste-of-kfc-4pc",
-    name: "$10.00 Taste of KFC 4 Pc Meal for Two",
-    category: "Deals & Offers",
-    price: 10.00,
-    badge: "$10 Meal for Two",
-    calories: "1380 kcal",
-    servingSize: "2 People",
-    description: "Four pieces of fried chicken (1 Breast, 1 Thigh, 1 Drum, 1 Wing), 2 individual sides of mashed potatoes with gravy, and 2 warm buttermilk biscuits.",
-    itemsIncluded: ["4x Fried Chicken Pieces", "2x Mashed Potatoes with Gravy", "2x Buttermilk Biscuits"],
-    image: "images/box_boneless.jpg",
-    isPopular: true,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: true
-  },
-  {
-    id: "family-16pc-bucket-only",
-    name: "16 Pc Chicken Bucket (Chicken Only)",
-    category: "Family Deals",
-    price: 32.99,
-    badge: "Mega Bucket",
-    calories: "4200 kcal",
-    servingSize: "7-8 People",
-    description: "Sixteen pieces of fresh, hand-breaded fried chicken in Original Recipe or Extra Crispy in a classic party bucket.",
-    itemsIncluded: ["16x Fried Chicken Pieces"],
-    image: "images/bucket_pieces.jpg",
-    isPopular: false,
-    isBestValue: true,
-    isFamilyMeal: true,
-    isDeal: false
-  },
-
-  // --- Large Homestyle Sides & Green Beans ---
-  {
-    id: "side-secret-fries-large",
-    name: "Secret Recipe Fries (Large)",
-    category: "Snacks & Sides",
-    price: 5.49,
-    badge: "Shareable Side",
-    calories: "840 kcal",
-    servingSize: "3-4 People",
-    description: "A large shareable portion of crispy cut potatoes seasoned with the Colonel's special blend of signature herbs and spices.",
-    itemsIncluded: ["Large Portion Secret Recipe Fries"],
-    image: "images/crispy_fries.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "side-mashed-potatoes-large",
-    name: "Mashed Potatoes with Gravy (Large / Family Size)",
-    category: "Snacks & Sides",
-    price: 5.49,
-    badge: "Family Size",
-    calories: "390 kcal",
-    servingSize: "3-4 People",
-    description: "Large family-size bowl of smooth, creamy mashed potatoes smothered in savory brown gravy.",
-    itemsIncluded: ["Large Bowl Mashed Potatoes with Gravy"],
-    image: "images/kfc_mashed_potatoes.jpg",
-    isPopular: true,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "side-coleslaw-large",
-    name: "Creamy Coleslaw (Large / Family Size)",
-    category: "Snacks & Sides",
-    price: 5.49,
-    badge: "Family Size",
-    calories: "510 kcal",
-    servingSize: "3-4 People",
-    description: "Family-size bowl of freshly shredded crisp cabbage and carrots in sweet creamy dressing.",
-    itemsIncluded: ["Large Bowl Creamy Coleslaw"],
-    image: "images/kfc_coleslaw.jpg",
-    isPopular: false,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "side-mac-cheese-large",
-    name: "Mac & Cheese (Large / Family Size)",
-    category: "Snacks & Sides",
-    price: 5.99,
-    badge: "Family Size",
-    calories: "840 kcal",
-    servingSize: "3-4 People",
-    description: "Large family portion of tender elbow macaroni in a velvety, rich cheddar cheese sauce.",
-    itemsIncluded: ["Large Bowl Mac & Cheese"],
-    image: "images/kfc_mac_cheese.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "side-sweet-corn-large",
-    name: "Sweet Whole Kernel Corn (Large)",
-    category: "Snacks & Sides",
-    price: 5.49,
-    badge: "Family Size",
-    calories: "300 kcal",
-    servingSize: "3-4 People",
-    description: "Large bowl of juicy golden sweet corn kernels lightly buttered.",
-    itemsIncluded: ["Large Bowl Sweet Whole Kernel Corn"],
-    image: "images/cat_snacks.jpg",
-    isPopular: false,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "side-green-beans",
-    name: "Seasoned Green Beans",
-    category: "Snacks & Sides",
-    price: 3.29,
-    badge: "Homestyle Classic",
-    calories: "50 kcal",
-    servingSize: "Individual Cup",
-    description: "Tender green beans simmered with onions, garlic, and savory spices for classic southern homestyle flavor.",
-    itemsIncluded: ["1x Cup Seasoned Green Beans"],
-    image: "images/cat_snacks.jpg",
-    isPopular: false,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-
-  // --- Official KFC Dipping Sauces ---
-  {
-    id: "sauce-sampler-pack",
-    name: "KFC Signature Dipping Sauce 4-Pack",
-    category: "Snacks & Sides",
-    price: 1.49,
-    badge: "Sauce Sampler",
-    calories: "450 kcal",
-    servingSize: "4 Dipping Cups (1 oz each)",
-    description: "Assorted pack of 4 iconic KFC dipping sauces: Colonel's Signature Sauce, Honey Mustard, Classic Buttermilk Ranch, and Buffalo Ranch.",
-    itemsIncluded: ["1x KFC Signature Sauce", "1x Honey Mustard", "1x Classic Ranch", "1x Buffalo Ranch"],
-    image: "images/cat_snacks.jpg",
-    isPopular: true,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-
-  // --- Beverages & Desserts ---
-  {
-    id: "drink-diet-pepsi",
-    name: "Diet Pepsi Fountain Drink (Medium)",
-    category: "Beverages",
-    price: 2.69,
-    badge: "Zero Calorie",
-    calories: "0 kcal",
-    servingSize: "20 oz Fountain Drink",
-    description: "Crisp, cold, zero-calorie Diet Pepsi served fresh over ice.",
-    itemsIncluded: ["1x 20 oz Fountain Drink"],
-    image: "images/cat_combos.jpg",
-    isPopular: false,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "drink-starry",
-    name: "Starry Lemon-Lime Fountain Drink (Medium)",
-    category: "Beverages",
-    price: 2.69,
-    badge: "Caffeine Free",
-    calories: "210 kcal",
-    servingSize: "20 oz Fountain Drink",
-    description: "Crisp, clear, caffeine-free lemon-lime soda with bright citrus flavor.",
-    itemsIncluded: ["1x 20 oz Fountain Drink"],
-    image: "images/cat_combos.jpg",
-    isPopular: false,
-    isBestValue: false,
-    isFamilyMeal: false,
-    isDeal: false
-  },
-  {
-    id: "dessert-apple-pie-8pc",
-    name: "Apple Pie Poppers (8 Pcs Family Pack)",
-    category: "Desserts",
-    price: 5.49,
-    badge: "Shareable Pack",
-    calories: "680 kcal",
-    servingSize: "8 Poppers",
-    description: "Eight warm, crispy, flaky puff pastry poppers filled with spiced apple pie filling and dusted with cinnamon sugar.",
-    itemsIncluded: ["8x Warm Apple Pie Poppers"],
-    image: "images/chocolate_dessert.jpg",
-    isPopular: true,
-    isBestValue: true,
-    isFamilyMeal: false,
-    isDeal: false
+  {
+    "id": "dune-12th-spice-4pc",
+    "name": "Dune x KFC 12th Spice Meal — 4 pc Tenders",
+    "category": "Deals & Offers",
+    "price": 12.79,
+    "badge": "Dune LTO",
+    "calories": "980 cal",
+    "servingSize": "1 Meal",
+    "description": "Current Dune x KFC limited-time meal featuring 4 tenders seasoned with 12th Spice, side, biscuit, and drink.",
+    "itemsIncluded": [
+      "4 pc 12th Spice Tenders",
+      "1 Side",
+      "Biscuit",
+      "Medium Drink"
+    ],
+    "image": "images/chicken_tenders.jpg",
+    "isPopular": true,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": true
+  },
+  {
+    "id": "dune-12th-spice-3pc",
+    "name": "Dune x KFC 12th Spice Meal — 3 pc Tenders",
+    "category": "Deals & Offers",
+    "price": 10.69,
+    "badge": "Dune LTO",
+    "calories": "840 cal",
+    "servingSize": "1 Meal",
+    "description": "Current Dune x KFC limited-time meal featuring 3 tenders seasoned with 12th Spice, side, biscuit, and drink.",
+    "itemsIncluded": [
+      "3 pc 12th Spice Tenders",
+      "1 Side",
+      "Biscuit",
+      "Medium Drink"
+    ],
+    "image": "images/chicken_tenders.jpg",
+    "isPopular": false,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": true
+  },
+  {
+    "id": "dune-treats-arrakis",
+    "name": "Treats of Arrakis",
+    "category": "Desserts",
+    "price": 1.99,
+    "badge": "Dune LTO",
+    "calories": "240 cal",
+    "servingSize": "1 Treat",
+    "description": "Limited-time Dune x KFC dessert treat.",
+    "itemsIncluded": [
+      "Treats of Arrakis"
+    ],
+    "image": "images/chocolate_dessert.jpg",
+    "isPopular": false,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": true
+  },
+  {
+    "id": "dune-fremen-blue-lemonade",
+    "name": "Fremen Blue Lemonade",
+    "category": "Beverages",
+    "price": 3.99,
+    "badge": "Dune LTO",
+    "calories": "210 cal",
+    "servingSize": "1 Drink",
+    "description": "Limited-time Dune x KFC blue lemonade. Half-gallon also available in Houston ($4.99), Chicago ($4.19), and Dallas ($4.19).",
+    "itemsIncluded": [
+      "Fremen Blue Lemonade"
+    ],
+    "image": "images/kfc_drinks.jpg",
+    "isPopular": true,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": true
+  },
+  {
+    "id": "deal-10pc-family-feast",
+    "name": "10 pc Family Feast",
+    "category": "Family Deals",
+    "price": 29.99,
+    "badge": "National Price",
+    "calories": "3,010–4,020 cal",
+    "servingSize": "Family Feast",
+    "description": "10 pieces of signature fried chicken with sides and biscuits — $29.99 across all 6 major cities checked.",
+    "itemsIncluded": [
+      "10 Pc Fried Chicken",
+      "Large Sides",
+      "Buttermilk Biscuits"
+    ],
+    "image": "images/family_bucket.jpg",
+    "isPopular": true,
+    "isBestValue": true,
+    "isFamilyMeal": true,
+    "isDeal": true
+  },
+  {
+    "id": "deal-10pc-meal-deal",
+    "name": "10 pc Meal Deal",
+    "category": "Deals & Offers",
+    "price": 19.99,
+    "badge": "Best Value",
+    "calories": "3,010–4,020 cal",
+    "servingSize": "Family Deal",
+    "description": "10-piece value meal deal — $19.99 across all 6 major cities checked.",
+    "itemsIncluded": [
+      "10 Pc Fried Chicken Meal Deal"
+    ],
+    "image": "images/bucket_pieces.jpg",
+    "isPopular": true,
+    "isBestValue": true,
+    "isFamilyMeal": true,
+    "isDeal": true
+  },
+  {
+    "id": "deal-20-10pc-wings-meal",
+    "name": "$20 10 pc Wings Meal",
+    "category": "Deals & Offers",
+    "price": 20,
+    "badge": "Wings Deal",
+    "calories": "1,650 cal",
+    "servingSize": "10 Wings Meal",
+    "description": "10 pc Wings Meal value bundle for $20.00.",
+    "itemsIncluded": [
+      "10 Wings Meal"
+    ],
+    "image": "images/hot_wings.jpg",
+    "isPopular": false,
+    "isBestValue": true,
+    "isFamilyMeal": true,
+    "isDeal": true
+  },
+  {
+    "id": "deal-10-wings-for-10",
+    "name": "10 Wings for $10",
+    "category": "Deals & Offers",
+    "price": 10,
+    "badge": "Value Deal",
+    "calories": "840 cal",
+    "servingSize": "10 Wings",
+    "description": "10 crispy wings for $10.00.",
+    "itemsIncluded": [
+      "10 Crispy Wings"
+    ],
+    "image": "images/hot_wings.jpg",
+    "isPopular": true,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": true
+  },
+  {
+    "id": "deal-meal-for-two-sandwiches-nuggets",
+    "name": "Meal for Two: 2 Sandwiches + 10 pc Nuggets",
+    "category": "Deals & Offers",
+    "price": 21.99,
+    "badge": "Duo Meal",
+    "calories": "1,710–2,890 cal",
+    "servingSize": "Serves 2",
+    "description": "2 chicken sandwiches + 10 pc nuggets with sides and drinks.",
+    "itemsIncluded": [
+      "2 Chicken Sandwiches",
+      "10 Pc Nuggets",
+      "Sides & Drinks"
+    ],
+    "image": "images/box_duo.jpg",
+    "isPopular": false,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": true
+  },
+  {
+    "id": "deal-meal-for-two-sandwiches-tenders",
+    "name": "Meal for Two: 2 Sandwiches + 4 pc Tenders",
+    "category": "Deals & Offers",
+    "price": 17,
+    "badge": "Digital Exclusive",
+    "calories": "1,680 cal",
+    "servingSize": "Serves 2",
+    "description": "Digital exclusive: 2 chicken sandwiches + 4 pc tenders.",
+    "itemsIncluded": [
+      "2 Chicken Sandwiches",
+      "4 Pc Tenders"
+    ],
+    "image": "images/box_duo.jpg",
+    "isPopular": false,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": true
+  },
+  {
+    "id": "deal-meal-for-two-5pc",
+    "name": "Meal for Two: 5 pc Chicken",
+    "category": "Deals & Offers",
+    "price": 15,
+    "badge": "Digital Exclusive",
+    "calories": "1,540 cal",
+    "servingSize": "Serves 2",
+    "description": "Digital exclusive: 5 pieces of fried chicken meal for two.",
+    "itemsIncluded": [
+      "5 Pc Fried Chicken",
+      "Sides & Biscuits"
+    ],
+    "image": "images/box_duo.jpg",
+    "isPopular": false,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": true
+  },
+  {
+    "id": "go-bucket-tender",
+    "name": "Tender Go Bucket",
+    "category": "Fried Chicken",
+    "price": 3.49,
+    "badge": "Go Bucket",
+    "calories": "420 cal",
+    "servingSize": "1 Go Bucket",
+    "description": "Portable Go Bucket with crispy chicken tenders for $3.49 across all 6 cities.",
+    "itemsIncluded": [
+      "Chicken Tenders",
+      "Fries"
+    ],
+    "image": "images/chicken_tenders.jpg",
+    "isPopular": true,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": true
+  },
+  {
+    "id": "go-bucket-nuggets",
+    "name": "Nuggets Go Bucket",
+    "category": "Fried Chicken",
+    "price": 3.49,
+    "badge": "Go Bucket",
+    "calories": "390 cal",
+    "servingSize": "1 Go Bucket",
+    "description": "Portable Go Bucket with white-meat Kentucky Fried Nuggets for $3.49 across all 6 cities.",
+    "itemsIncluded": [
+      "Kentucky Fried Nuggets",
+      "Fries"
+    ],
+    "image": "images/chicken_nuggets.jpg",
+    "isPopular": true,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": true
+  },
+  {
+    "id": "go-bucket-wings",
+    "name": "Double Crispy Hot Wings Go Bucket",
+    "category": "Fried Chicken",
+    "price": 3.49,
+    "badge": "Go Bucket",
+    "calories": "440 cal",
+    "servingSize": "1 Go Bucket",
+    "description": "Portable Go Bucket with Double Crispy Hot Wings for $3.49 across all 6 cities.",
+    "itemsIncluded": [
+      "Double Crispy Hot Wings",
+      "Fries"
+    ],
+    "image": "images/hot_wings.jpg",
+    "isPopular": true,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": true
+  },
+  {
+    "id": "sandwich-snacker",
+    "name": "KFC Snacker",
+    "category": "Burgers & Sandwiches",
+    "price": 2.99,
+    "badge": "Value",
+    "calories": "310 cal",
+    "servingSize": "1 Mini Sandwich",
+    "description": "Mini brioche bun with 1 Hot and Crispy tender, mayo, and pickles.",
+    "itemsIncluded": [
+      "1 Hot & Crispy Tender",
+      "Mini Brioche Bun",
+      "Mayo & Pickles"
+    ],
+    "image": "images/cat_burgers.jpg",
+    "isPopular": true,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "sandwich-classic",
+    "name": "Classic Chicken Sandwich",
+    "category": "Burgers & Sandwiches",
+    "price": 5.89,
+    "priceRange": "$5.39–$6.99",
+    "badge": "Bestseller",
+    "calories": "620–650 cal",
+    "servingSize": "1 Sandwich",
+    "description": "Double-breaded extra-crispy fillet with Colonel's mayo and thick pickles on a toasted brioche bun ($5.89 NY).",
+    "itemsIncluded": [
+      "Extra Crispy Chicken Fillet",
+      "Pickles",
+      "Colonel's Mayo",
+      "Toasted Brioche Bun"
+    ],
+    "image": "images/zinger_burger.jpg",
+    "isPopular": true,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "sandwich-spicy",
+    "name": "Spicy Chicken Sandwich",
+    "category": "Burgers & Sandwiches",
+    "price": 5.89,
+    "priceRange": "$5.39–$6.99",
+    "badge": "Fan Favorite",
+    "calories": "620–650 cal",
+    "servingSize": "1 Sandwich",
+    "description": "Fiery double-breaded fillet with spicy sauce and thick pickles on a toasted brioche bun ($5.89 NY).",
+    "itemsIncluded": [
+      "Spicy Extra Crispy Fillet",
+      "Pickles",
+      "Spicy Sauce",
+      "Toasted Brioche Bun"
+    ],
+    "image": "images/zinger_burger.jpg",
+    "isPopular": true,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "sandwich-classic-combo",
+    "name": "Classic Chicken Sandwich Combo",
+    "category": "Combos",
+    "price": 8.99,
+    "badge": "Combo",
+    "calories": "950 cal",
+    "servingSize": "1 Combo",
+    "description": "Classic Chicken Sandwich + Secret Recipe Fries + medium fountain drink ($8.99 NY).",
+    "itemsIncluded": [
+      "Classic Chicken Sandwich",
+      "Secret Recipe Fries",
+      "Medium Drink"
+    ],
+    "image": "images/cat_combos.jpg",
+    "isPopular": true,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "sandwich-spicy-combo",
+    "name": "Spicy Chicken Sandwich Combo",
+    "category": "Combos",
+    "price": 8.99,
+    "badge": "Combo",
+    "calories": "950 cal",
+    "servingSize": "1 Combo",
+    "description": "Spicy Chicken Sandwich + Secret Recipe Fries + medium fountain drink ($8.99 NY; $11.29 in LA).",
+    "itemsIncluded": [
+      "Spicy Chicken Sandwich",
+      "Secret Recipe Fries",
+      "Medium Drink"
+    ],
+    "image": "images/cat_combos.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "combo-snacker",
+    "name": "KFC Snacker Combo",
+    "category": "Combos",
+    "price": 7.99,
+    "badge": "Combo",
+    "calories": "680 cal",
+    "servingSize": "1 Combo",
+    "description": "KFC Snacker + 1 side + medium fountain drink ($7.99 NY).",
+    "itemsIncluded": [
+      "KFC Snacker",
+      "1 Side",
+      "Medium Drink"
+    ],
+    "image": "images/cat_combos.jpg",
+    "isPopular": false,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "box-feast-7",
+    "name": "$7 Box Feast",
+    "category": "Signature Boxes",
+    "price": 7,
+    "badge": "Value Feast",
+    "calories": "860–1,350 cal",
+    "servingSize": "1 Box",
+    "description": "1 KFC Snacker + 5 pc nuggets + Secret Recipe Fries + medium drink + 1 dipping sauce.",
+    "itemsIncluded": [
+      "1 KFC Snacker",
+      "5 Pc Nuggets",
+      "Secret Recipe Fries",
+      "Medium Drink + 1 Sauce"
+    ],
+    "image": "images/signature_box.jpg",
+    "isPopular": true,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": true
+  },
+  {
+    "id": "box-feast-9",
+    "name": "$9 Box Feast",
+    "category": "Signature Boxes",
+    "price": 9,
+    "badge": "Value Feast",
+    "calories": "1,120 cal",
+    "servingSize": "1 Box",
+    "description": "2 KFC Snackers + 5 pc nuggets + fries + medium drink + 1 dipping sauce.",
+    "itemsIncluded": [
+      "2 KFC Snackers",
+      "5 Pc Nuggets",
+      "Fries",
+      "Medium Drink + 1 Sauce"
+    ],
+    "image": "images/signature_box.jpg",
+    "isPopular": false,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": true
+  },
+  {
+    "id": "box-feast-11",
+    "name": "$11 Box Feast",
+    "category": "Signature Boxes",
+    "price": 11,
+    "badge": "Box Feast",
+    "calories": "1,340 cal",
+    "servingSize": "1 Box",
+    "description": "1 chicken sandwich (Classic or Spicy) + 2 tenders + fries + medium drink + 2 dipping sauces.",
+    "itemsIncluded": [
+      "1 Chicken Sandwich",
+      "2 Tenders",
+      "Fries",
+      "Medium Drink + 2 Sauces"
+    ],
+    "image": "images/signature_box.jpg",
+    "isPopular": true,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": true
+  },
+  {
+    "id": "box-classic-nuggets-big",
+    "name": "Classic Sandwich + Nuggets Big Box Meal",
+    "category": "Signature Boxes",
+    "price": 11.39,
+    "badge": "Big Box",
+    "calories": "1,290 cal",
+    "servingSize": "1 Big Box",
+    "description": "Classic Chicken Sandwich + nuggets + sides + medium drink ($11.39 NY).",
+    "itemsIncluded": [
+      "Classic Chicken Sandwich",
+      "Nuggets",
+      "Sides",
+      "Medium Drink"
+    ],
+    "image": "images/cat_boxes.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "box-spicy-nuggets-big",
+    "name": "Spicy Sandwich + Nuggets Big Box Meal",
+    "category": "Signature Boxes",
+    "price": 11.39,
+    "badge": "Big Box",
+    "calories": "1,290 cal",
+    "servingSize": "1 Big Box",
+    "description": "Spicy Chicken Sandwich + nuggets + sides + medium drink ($11.39 NY).",
+    "itemsIncluded": [
+      "Spicy Chicken Sandwich",
+      "Nuggets",
+      "Sides",
+      "Medium Drink"
+    ],
+    "image": "images/cat_boxes.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "box-3pc-chicken-big",
+    "name": "3 pc Chicken Big Box Meal",
+    "category": "Signature Boxes",
+    "price": 13.89,
+    "badge": "Big Box",
+    "calories": "1,350 cal",
+    "servingSize": "1 Big Box",
+    "description": "3 pieces of fried chicken + 2 sides + biscuit + medium drink ($13.89 NY).",
+    "itemsIncluded": [
+      "3 Pc Fried Chicken",
+      "2 Sides",
+      "Biscuit",
+      "Medium Drink"
+    ],
+    "image": "images/signature_box.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "box-5pc-tenders-big",
+    "name": "5 pc Tenders Big Box Meal",
+    "category": "Signature Boxes",
+    "price": 13.99,
+    "badge": "Big Box",
+    "calories": "1,380 cal",
+    "servingSize": "1 Big Box",
+    "description": "5 hand-breaded tenders + 2 sides + biscuit + dipping sauces + medium drink ($13.99 NY).",
+    "itemsIncluded": [
+      "5 Pc Tenders",
+      "2 Sides",
+      "Biscuit",
+      "Medium Drink"
+    ],
+    "image": "images/signature_box.jpg",
+    "isPopular": true,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "box-wings-wedges-fan-favorites",
+    "name": "Wings and Wedges Fan Favorites Box",
+    "category": "Signature Boxes",
+    "price": 20,
+    "badge": "New 2026",
+    "calories": "2,400 cal",
+    "servingSize": "Group Box",
+    "description": "Double Crispy Hot Wings and returning Potato Wedges in a shareable Fan Favorites Box.",
+    "itemsIncluded": [
+      "Double Crispy Hot Wings",
+      "Potato Wedges",
+      "Dipping Sauces"
+    ],
+    "image": "images/hot_wings.jpg",
+    "isPopular": true,
+    "isBestValue": true,
+    "isFamilyMeal": true,
+    "isDeal": true
+  },
+  {
+    "id": "chicken-breast",
+    "name": "Chicken Breast (A La Carte)",
+    "category": "Fried Chicken",
+    "price": 5.19,
+    "badge": "A La Carte",
+    "calories": "390 cal",
+    "servingSize": "1 Piece",
+    "description": "Single Original Recipe or Extra Crispy chicken breast ($5.19 NY).",
+    "itemsIncluded": [
+      "1 Chicken Breast"
+    ],
+    "image": "images/fried_chicken.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "chicken-drum",
+    "name": "Chicken Drum (A La Carte)",
+    "category": "Fried Chicken",
+    "price": 4.49,
+    "badge": "A La Carte",
+    "calories": "130 cal",
+    "servingSize": "1 Piece",
+    "description": "Single Original Recipe or Extra Crispy drumstick ($4.49 NY).",
+    "itemsIncluded": [
+      "1 Chicken Drumstick"
+    ],
+    "image": "images/fried_chicken.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "chicken-thigh",
+    "name": "Chicken Thigh (A La Carte)",
+    "category": "Fried Chicken",
+    "price": 4.49,
+    "badge": "A La Carte",
+    "calories": "290 cal",
+    "servingSize": "1 Piece",
+    "description": "Single Original Recipe or Extra Crispy chicken thigh ($4.49 NY).",
+    "itemsIncluded": [
+      "1 Chicken Thigh"
+    ],
+    "image": "images/fried_chicken.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "chicken-wing",
+    "name": "Chicken Wing (A La Carte)",
+    "category": "Fried Chicken",
+    "price": 2.79,
+    "badge": "A La Carte",
+    "calories": "130 cal",
+    "servingSize": "1 Piece",
+    "description": "Single Original Recipe or Extra Crispy chicken wing ($2.79 NY).",
+    "itemsIncluded": [
+      "1 Chicken Wing"
+    ],
+    "image": "images/hot_wings.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "wings-6pc",
+    "name": "Double Crispy Hot Wings — 6 pc",
+    "category": "Fried Chicken",
+    "price": 7.49,
+    "badge": "New 2026",
+    "calories": "510 cal",
+    "servingSize": "6 Wings",
+    "description": "6 Double Crispy Hot Wings ($7.49 NY).",
+    "itemsIncluded": [
+      "6 Double Crispy Hot Wings"
+    ],
+    "image": "images/hot_wings.jpg",
+    "isPopular": true,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "wings-12pc",
+    "name": "Double Crispy Hot Wings — 12 pc",
+    "category": "Fried Chicken",
+    "price": 14.49,
+    "badge": "Wings Pack",
+    "calories": "1,020 cal",
+    "servingSize": "12 Wings",
+    "description": "12 Double Crispy Hot Wings ($14.49 NY).",
+    "itemsIncluded": [
+      "12 Double Crispy Hot Wings"
+    ],
+    "image": "images/hot_wings.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "wings-20pc",
+    "name": "Double Crispy Hot Wings — 20 pc",
+    "category": "Fried Chicken",
+    "price": 23.99,
+    "badge": "Party Pack",
+    "calories": "1,700 cal",
+    "servingSize": "20 Wings",
+    "description": "20 Double Crispy Hot Wings ($23.99 NY).",
+    "itemsIncluded": [
+      "20 Double Crispy Hot Wings"
+    ],
+    "image": "images/hot_wings.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": true,
+    "isDeal": false
+  },
+  {
+    "id": "wings-wedges-combo",
+    "name": "Wings & Wedges Combo",
+    "category": "Combos",
+    "price": 9.99,
+    "badge": "New 2026",
+    "calories": "880 cal",
+    "servingSize": "1 Combo",
+    "description": "Double Crispy Hot Wings paired with returning Potato Wedges and drink ($9.99 NY).",
+    "itemsIncluded": [
+      "Double Crispy Hot Wings",
+      "Potato Wedges",
+      "Drink"
+    ],
+    "image": "images/hot_wings.jpg",
+    "isPopular": true,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "chicken-combo-2pc",
+    "name": "Chicken Combo (2, 3, 4 pc)",
+    "category": "Combos",
+    "price": 9.19,
+    "priceRange": "from $9.19",
+    "badge": "Combo",
+    "calories": "780–1,350 cal",
+    "servingSize": "1 Combo",
+    "description": "Bone-in fried chicken combo with 1 side, warm biscuit, and medium drink (from $9.19 NY).",
+    "itemsIncluded": [
+      "2–4 Pc Fried Chicken",
+      "1 Side",
+      "Biscuit",
+      "Drink"
+    ],
+    "image": "images/cat_chicken.jpg",
+    "isPopular": true,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "tender-single",
+    "name": "Chicken Tender (Single)",
+    "category": "Fried Chicken",
+    "price": 2.79,
+    "badge": "A La Carte",
+    "calories": "170 cal",
+    "servingSize": "1 Tender",
+    "description": "Single hand-breaded 100% white-meat chicken tender ($2.79 NY).",
+    "itemsIncluded": [
+      "1 Chicken Tender"
+    ],
+    "image": "images/chicken_tenders.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "tenders-combos",
+    "name": "Tenders Combos (3, 4, 5 pc)",
+    "category": "Combos",
+    "price": 9.99,
+    "priceRange": "from $9.99",
+    "badge": "Combo",
+    "calories": "840–1,120 cal",
+    "servingSize": "1 Combo",
+    "description": "3, 4, or 5 tenders with fries, biscuit, dipping sauce, and drink (from $9.99 NY).",
+    "itemsIncluded": [
+      "3–5 Tenders",
+      "Fries",
+      "Biscuit",
+      "Sauce & Drink"
+    ],
+    "image": "images/chicken_tenders.jpg",
+    "isPopular": true,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "nuggets-combo",
+    "name": "Nuggets Combo (8, 12 pc)",
+    "category": "Combos",
+    "price": 8.99,
+    "priceRange": "from $8.99",
+    "badge": "Combo",
+    "calories": "650–850 cal",
+    "servingSize": "1 Combo",
+    "description": "8 or 12 piece Kentucky Fried Nuggets combo with side, biscuit, and drink (from $8.99 NY).",
+    "itemsIncluded": [
+      "8 or 12 Pc Nuggets",
+      "Side",
+      "Biscuit",
+      "Drink"
+    ],
+    "image": "images/chicken_nuggets.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "nuggets-only",
+    "name": "Nuggets Only (5, 8, 10, 12, 24, 36, 50 pc)",
+    "category": "Fried Chicken",
+    "price": 5.19,
+    "priceRange": "from $5.19",
+    "badge": "Nuggets",
+    "calories": "180–2,500 cal",
+    "servingSize": "5–50 Pieces",
+    "description": "100% white-meat Kentucky Fried Nuggets a la carte (from $5.19 NY).",
+    "itemsIncluded": [
+      "Kentucky Fried Nuggets"
+    ],
+    "image": "images/chicken_nuggets.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "family-chicken-nuggets-2499",
+    "name": "Chicken & Nuggets Family Meal",
+    "category": "Family Deals",
+    "price": 24.99,
+    "badge": "Digital Exclusive",
+    "calories": "2,900 cal",
+    "servingSize": "Family Meal",
+    "description": "Digital exclusive Chicken & Nuggets Family Meal ($24.99 NY).",
+    "itemsIncluded": [
+      "Bone-In Chicken",
+      "Nuggets",
+      "Family Sides & Biscuits"
+    ],
+    "image": "images/family_bucket.jpg",
+    "isPopular": false,
+    "isBestValue": true,
+    "isFamilyMeal": true,
+    "isDeal": true
+  },
+  {
+    "id": "build-a-bucket-chicken",
+    "name": "Build-A-Bucket: 8 pc Chicken",
+    "category": "Family Deals",
+    "price": 20,
+    "priceRange": "$20.00 ($25.00 LA)",
+    "badge": "Value Bucket",
+    "calories": "2,640–3,240 cal",
+    "servingSize": "Feeds 4",
+    "description": "8 dark-meat pieces (drums & thighs) + 4 individual sides + 4 biscuits. $20.00 in NY/Houston/Chicago/Miami/Dallas; $25.00 in Los Angeles.",
+    "itemsIncluded": [
+      "8 Dark-Meat Pieces",
+      "4 Individual Sides",
+      "4 Biscuits"
+    ],
+    "image": "images/family_bucket.jpg",
+    "isPopular": true,
+    "isBestValue": true,
+    "isFamilyMeal": true,
+    "isDeal": true
+  },
+  {
+    "id": "build-a-bucket-tenders",
+    "name": "Build-A-Bucket: 8 pc Tenders",
+    "category": "Family Deals",
+    "price": 20,
+    "priceRange": "$20.00 ($25.00 LA)",
+    "badge": "Value Bucket",
+    "calories": "2,580 cal",
+    "servingSize": "Feeds 4",
+    "description": "8 Original Recipe tenders + 4 individual sides + 4 biscuits + 4 dipping sauces ($20.00; $25.00 in Los Angeles).",
+    "itemsIncluded": [
+      "8 Tenders",
+      "4 Individual Sides",
+      "4 Biscuits",
+      "4 Sauces"
+    ],
+    "image": "images/chicken_tenders.jpg",
+    "isPopular": true,
+    "isBestValue": true,
+    "isFamilyMeal": true,
+    "isDeal": true
+  },
+  {
+    "id": "family-chicken-tenders-feast",
+    "name": "Chicken & Tenders Feast (6 pc + 6 pc)",
+    "category": "Family Deals",
+    "price": 30,
+    "badge": "Feast",
+    "calories": "3,300 cal",
+    "servingSize": "Family Feast",
+    "description": "6 pieces of fried chicken + 6 tenders with large sides and biscuits ($30.00 NY).",
+    "itemsIncluded": [
+      "6 Pc Chicken",
+      "6 Pc Tenders",
+      "Large Sides & Biscuits"
+    ],
+    "image": "images/family_festival.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": true,
+    "isDeal": false
+  },
+  {
+    "id": "family-6pc-12nuggets",
+    "name": "6 pc Chicken + 12 pc Nuggets Family Meal",
+    "category": "Family Deals",
+    "price": 27.99,
+    "badge": "Digital Exclusive",
+    "calories": "3,100 cal",
+    "servingSize": "Family Meal",
+    "description": "Digital exclusive: 6 pc fried chicken + 12 pc nuggets with sides and biscuits ($27.99 NY).",
+    "itemsIncluded": [
+      "6 Pc Chicken",
+      "12 Pc Nuggets",
+      "Sides & Biscuits"
+    ],
+    "image": "images/family_bucket.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": true,
+    "isDeal": false
+  },
+  {
+    "id": "family-8pc-meal",
+    "name": "8 pc Chicken Meal",
+    "category": "Family Deals",
+    "price": 30.19,
+    "priceRange": "$26.69–$33.19",
+    "badge": "Most Popular",
+    "calories": "2,300–4,800 cal",
+    "servingSize": "Feeds 3–4",
+    "description": "8 pieces of chicken with 2 large sides and 4 biscuits ($30.19 NY, $26.69 Houston, $33.19 LA, $31.29 Chicago, $28.79 Miami, $28.69 Dallas).",
+    "itemsIncluded": [
+      "8 Pc Fried Chicken",
+      "2 Large Sides",
+      "4 Biscuits"
+    ],
+    "image": "images/family_bucket.jpg",
+    "isPopular": true,
+    "isBestValue": false,
+    "isFamilyMeal": true,
+    "isDeal": false
+  },
+  {
+    "id": "family-12pc-meal",
+    "name": "12 pc Chicken Meal",
+    "category": "Family Deals",
+    "price": 40.79,
+    "priceRange": "$36.69–$47.19",
+    "badge": "Family Feast",
+    "calories": "4,200 cal",
+    "servingSize": "Feeds 5–6",
+    "description": "12 pieces of chicken with 3 large sides and 6 biscuits ($40.79 NY, $36.69 Houston, $47.19 LA, $40.29 Chicago, $36.99 Dallas).",
+    "itemsIncluded": [
+      "12 Pc Fried Chicken",
+      "3 Large Sides",
+      "6 Biscuits"
+    ],
+    "image": "images/family_festival.jpg",
+    "isPopular": true,
+    "isBestValue": false,
+    "isFamilyMeal": true,
+    "isDeal": false
+  },
+  {
+    "id": "family-16pc-meal",
+    "name": "16 pc Chicken Meal",
+    "category": "Family Deals",
+    "price": 48.79,
+    "priceRange": "$46.69–$57.39",
+    "badge": "Mega Feast",
+    "calories": "5,600 cal",
+    "servingSize": "Feeds 7–8",
+    "description": "16 pieces of chicken with 4 large sides and 8 biscuits ($48.79 NY, $46.69 Houston, $57.39 LA, $49.29 Chicago, $47.99 Dallas).",
+    "itemsIncluded": [
+      "16 Pc Fried Chicken",
+      "4 Large Sides",
+      "8 Biscuits"
+    ],
+    "image": "images/cat_family.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": true,
+    "isDeal": false
+  },
+  {
+    "id": "family-tenders-meals",
+    "name": "Tenders Meals (8, 12, 16 pc)",
+    "category": "Family Deals",
+    "price": 29.99,
+    "priceRange": "from $29.99",
+    "badge": "Family Tenders",
+    "calories": "2,650–4,800 cal",
+    "servingSize": "8–16 Tenders",
+    "description": "Family-size tenders meals with large sides, biscuits, and dipping sauces (from $29.99 NY).",
+    "itemsIncluded": [
+      "8–16 Tenders",
+      "Large Sides",
+      "Biscuits & Sauces"
+    ],
+    "image": "images/chicken_tenders.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": true,
+    "isDeal": false
+  },
+  {
+    "id": "family-chicken-only",
+    "name": "Chicken Only Bucket (8, 12, 16 pc)",
+    "category": "Family Deals",
+    "price": 21.99,
+    "priceRange": "from $21.99",
+    "badge": "Bucket Only",
+    "calories": "2,100–4,200 cal",
+    "servingSize": "8–16 Pieces",
+    "description": "Chicken-only bucket with no sides or biscuits (from $21.99 NY).",
+    "itemsIncluded": [
+      "8, 12, or 16 Pc Fried Chicken"
+    ],
+    "image": "images/bucket_pieces.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": true,
+    "isDeal": false
+  },
+  {
+    "id": "family-tenders-only",
+    "name": "Tenders Only Bucket (8, 12, 16 pc)",
+    "category": "Family Deals",
+    "price": 21.99,
+    "priceRange": "from $21.99",
+    "badge": "Tenders Only",
+    "calories": "1,360–2,720 cal",
+    "servingSize": "8–16 Tenders",
+    "description": "Tenders-only bucket with dipping sauces (from $21.99 NY).",
+    "itemsIncluded": [
+      "8, 12, or 16 Tenders"
+    ],
+    "image": "images/chicken_tenders.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": true,
+    "isDeal": false
+  },
+  {
+    "id": "bowl-famous",
+    "name": "Famous Bowl (Mashed Potato Bowl)",
+    "category": "Combos",
+    "price": 6.79,
+    "priceRange": "$6.19–$6.79",
+    "badge": "Bestseller",
+    "calories": "590 cal",
+    "servingSize": "1 Bowl",
+    "description": "Mashed potatoes, sweet corn, crispy nuggets, brown gravy, and 3-cheese blend ($6.79 NY/Houston/Miami, $6.39 Chicago, $6.19 Dallas; not listed in LA).",
+    "itemsIncluded": [
+      "Mashed Potatoes & Gravy",
+      "Sweet Corn",
+      "Crispy Nuggets",
+      "3-Cheese Blend"
+    ],
+    "image": "images/kfc_famous_bowl.jpg",
+    "isPopular": true,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "bowl-famous-combo",
+    "name": "Famous Bowl Combo",
+    "category": "Combos",
+    "price": 7.69,
+    "badge": "Combo",
+    "calories": "800 cal",
+    "servingSize": "1 Combo",
+    "description": "Famous Bowl paired with a fountain drink ($7.69 NY).",
+    "itemsIncluded": [
+      "Famous Bowl",
+      "Medium Drink"
+    ],
+    "image": "images/kfc_famous_bowl.jpg",
+    "isPopular": false,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "bowl-mac-cheese",
+    "name": "Mac & Cheese Bowl",
+    "category": "Combos",
+    "price": 6.79,
+    "badge": "Comfort Bowl",
+    "calories": "540 cal",
+    "servingSize": "1 Bowl",
+    "description": "Homestyle cheddar mac & cheese topped with crispy nuggets and shredded cheese ($6.79 NY).",
+    "itemsIncluded": [
+      "Mac & Cheese",
+      "Crispy Nuggets",
+      "3-Cheese Blend"
+    ],
+    "image": "images/kfc_mac_cheese.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "bowl-mac-cheese-combo",
+    "name": "Mac & Cheese Bowl Combo",
+    "category": "Combos",
+    "price": 5,
+    "badge": "Value Combo",
+    "calories": "750 cal",
+    "servingSize": "1 Combo",
+    "description": "Mac & Cheese Bowl combo ($5.00 NY).",
+    "itemsIncluded": [
+      "Mac & Cheese Bowl",
+      "Drink"
+    ],
+    "image": "images/kfc_mac_cheese.jpg",
+    "isPopular": true,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": true
+  },
+  {
+    "id": "pot-pie",
+    "name": "Pot Pie",
+    "category": "Combos",
+    "price": 7.19,
+    "badge": "Baked Fresh",
+    "calories": "720 cal",
+    "servingSize": "1 Pot Pie",
+    "description": "Shredded chicken, diced potatoes, peas, and carrots in savory gravy under a flaky golden crust ($7.19 NY).",
+    "itemsIncluded": [
+      "Chunky Chicken Pot Pie"
+    ],
+    "image": "images/kfc_pot_pie.jpg",
+    "isPopular": true,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "pot-pie-combo",
+    "name": "Pot Pie Combo",
+    "category": "Combos",
+    "price": 7.29,
+    "badge": "Combo",
+    "calories": "930 cal",
+    "servingSize": "1 Combo",
+    "description": "Chunky Chicken Pot Pie + medium fountain drink ($7.29 NY).",
+    "itemsIncluded": [
+      "Chicken Pot Pie",
+      "Medium Drink"
+    ],
+    "image": "images/kfc_pot_pie.jpg",
+    "isPopular": false,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "side-biscuit",
+    "name": "Warm Buttermilk Biscuit",
+    "category": "Snacks & Sides",
+    "price": 1.59,
+    "badge": "Classic",
+    "calories": "180 cal",
+    "servingSize": "1 Biscuit",
+    "description": "Warm, flaky buttermilk biscuit ($1.59 NY).",
+    "itemsIncluded": [
+      "1 Buttermilk Biscuit"
+    ],
+    "image": "images/buttermilk_biscuits.jpg",
+    "isPopular": false,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "side-potato-wedges",
+    "name": "Potato Wedges",
+    "category": "Snacks & Sides",
+    "price": 3.89,
+    "badge": "Back in 2026",
+    "calories": "310 cal",
+    "servingSize": "Individual",
+    "description": "Seasoned crispy KFC Potato Wedges are back ($3.89 NY).",
+    "itemsIncluded": [
+      "Potato Wedges"
+    ],
+    "image": "images/crispy_fries.jpg",
+    "isPopular": true,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "side-secret-fries",
+    "name": "Secret Recipe Fries",
+    "category": "Snacks & Sides",
+    "price": 3.89,
+    "badge": "Side",
+    "calories": "320 cal",
+    "servingSize": "Individual",
+    "description": "Crispy skin-on fries seasoned with Colonel herbs and spices ($3.89 NY).",
+    "itemsIncluded": [
+      "Secret Recipe Fries"
+    ],
+    "image": "images/crispy_fries.jpg",
+    "isPopular": true,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "side-mashed-potatoes",
+    "name": "Mashed Potatoes and Gravy",
+    "category": "Snacks & Sides",
+    "price": 3.89,
+    "badge": "Classic Side",
+    "calories": "130 cal",
+    "servingSize": "Individual",
+    "description": "Creamy mashed potatoes topped with signature brown gravy ($3.89 NY).",
+    "itemsIncluded": [
+      "Mashed Potatoes & Gravy"
+    ],
+    "image": "images/kfc_mashed_potatoes.jpg",
+    "isPopular": true,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "side-mac-cheese",
+    "name": "Mac & Cheese",
+    "category": "Snacks & Sides",
+    "price": 3.89,
+    "badge": "Side",
+    "calories": "280 cal",
+    "servingSize": "Individual",
+    "description": "Rich, creamy cheddar mac & cheese ($3.89 NY).",
+    "itemsIncluded": [
+      "Mac & Cheese"
+    ],
+    "image": "images/kfc_mac_cheese.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "side-coleslaw",
+    "name": "Cole Slaw",
+    "category": "Snacks & Sides",
+    "price": 3.89,
+    "badge": "Side",
+    "calories": "170 cal",
+    "servingSize": "Individual",
+    "description": "Freshly chopped cabbage and carrots in sweet tangy dressing ($3.89 NY).",
+    "itemsIncluded": [
+      "Cole Slaw"
+    ],
+    "image": "images/kfc_coleslaw.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "side-sweet-corn",
+    "name": "Sweet Corn",
+    "category": "Snacks & Sides",
+    "price": 3.89,
+    "badge": "Side",
+    "calories": "100 cal",
+    "servingSize": "Individual",
+    "description": "Buttered sweet whole kernel corn ($3.89 NY).",
+    "itemsIncluded": [
+      "Sweet Corn"
+    ],
+    "image": "images/cat_snacks.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "side-brown-gravy",
+    "name": "Signature Brown Gravy",
+    "category": "Snacks & Sides",
+    "price": 2.79,
+    "badge": "Gravy",
+    "calories": "120 cal",
+    "servingSize": "Side",
+    "description": "Rich roasted chicken brown gravy ($2.79 NY).",
+    "itemsIncluded": [
+      "Signature Brown Gravy"
+    ],
+    "image": "images/kfc_mashed_potatoes.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "sauce-dipping",
+    "name": "Dipping Sauces (10 Varieties)",
+    "category": "Snacks & Sides",
+    "price": 0.39,
+    "badge": "10 Sauces",
+    "calories": "40–140 cal",
+    "servingSize": "1 Cup",
+    "description": "Comeback Sauce, Sticky Chicky Sweet 'n Sour Sauce, KFC Sauce, Classic Ranch, Buffalo Ranch, Honey BBQ, Honey Mustard, Honey Sauce, Hot Sauce, and Ketchup ($0.39 each).",
+    "itemsIncluded": [
+      "Comeback Sauce",
+      "Sticky Chicky Sweet 'n Sour",
+      "KFC Sauce",
+      "Ranch / Honey BBQ / More"
+    ],
+    "image": "images/cat_snacks.jpg",
+    "isPopular": false,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "dessert-cookie",
+    "name": "Chocolate Chunk Cookie",
+    "category": "Desserts",
+    "price": 0.99,
+    "badge": "Sweet",
+    "calories": "150 cal",
+    "servingSize": "1 Cookie",
+    "description": "Warm baked chocolate chunk cookie ($0.99 NY).",
+    "itemsIncluded": [
+      "1 Chocolate Chunk Cookie"
+    ],
+    "image": "images/chocolate_dessert.jpg",
+    "isPopular": false,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "dessert-choc-chip-cake",
+    "name": "Chocolate Chip Cake",
+    "category": "Desserts",
+    "price": 5.19,
+    "badge": "New Dessert",
+    "calories": "540 cal",
+    "servingSize": "1 Cake",
+    "description": "Rich Chocolate Chip Cake dessert listed on kfc.com ($5.19 NY).",
+    "itemsIncluded": [
+      "Chocolate Chip Cake"
+    ],
+    "image": "images/chocolate_dessert.jpg",
+    "isPopular": true,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "drink-lemonade",
+    "name": "KFC Signature Lemonade",
+    "category": "Beverages",
+    "price": 3.99,
+    "badge": "Refreshing",
+    "calories": "200 cal",
+    "servingSize": "Medium/Large",
+    "description": "Classic tart & sweet KFC Signature Lemonade ($3.99 NY).",
+    "itemsIncluded": [
+      "KFC Signature Lemonade"
+    ],
+    "image": "images/kfc_drinks.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "drink-sweet-lightning",
+    "name": "Mountain Dew Sweet Lightning",
+    "category": "Beverages",
+    "price": 3.99,
+    "badge": "KFC Exclusive",
+    "calories": "220 cal",
+    "servingSize": "Fountain",
+    "description": "Exclusive peach-and-honey Mountain Dew flavor crafted for KFC ($3.99 NY).",
+    "itemsIncluded": [
+      "Mountain Dew Sweet Lightning"
+    ],
+    "image": "images/kfc_drinks.jpg",
+    "isPopular": true,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "drink-pepsi",
+    "name": "Pepsi / Pepsi Zero Sugar / Starry / Sweet Tea",
+    "category": "Beverages",
+    "price": 3.99,
+    "badge": "Fountain",
+    "calories": "0–250 cal",
+    "servingSize": "Fountain",
+    "description": "Pepsi, Pepsi Zero Sugar, Mountain Dew, Starry, and Sweet Tea ($3.99 NY).",
+    "itemsIncluded": [
+      "Fountain Beverage"
+    ],
+    "image": "images/kfc_drinks.jpg",
+    "isPopular": false,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "drink-dirty-sodas",
+    "name": "Dirty Sodas (Pepsi, Lemonade, Sweet Lightning, Starry, Mtn Dew)",
+    "category": "Beverages",
+    "price": 4.89,
+    "priceRange": "$3.29–$4.89",
+    "badge": "New 2026",
+    "calories": "280–340 cal",
+    "servingSize": "1 Dirty Soda",
+    "description": "Pepsi, Lemonade, Mountain Dew Sweet Lightning (limited time), Pepsi Zero, Starry, and Mountain Dew Dirty Soda ($4.89 NY; $3.29 Dallas, incl. Dr Pepper Dirty Soda in Dallas).",
+    "itemsIncluded": [
+      "Dirty Soda Creamer & Flavor Swirl"
+    ],
+    "image": "images/kfc_krushers_drinks.jpg",
+    "isPopular": true,
+    "isBestValue": false,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "kids-5pc-nuggets",
+    "name": "5 pc Nugget Kids Meal",
+    "category": "Family Deals",
+    "price": 5.19,
+    "badge": "Kids Meal",
+    "calories": "420 cal",
+    "servingSize": "Kids Meal",
+    "description": "5 white-meat nuggets with kids side and kids drink ($5.19 NY).",
+    "itemsIncluded": [
+      "5 Pc Nuggets",
+      "Kids Side",
+      "Kids Drink"
+    ],
+    "image": "images/chicken_nuggets.jpg",
+    "isPopular": false,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": false
+  },
+  {
+    "id": "kids-2pc-tenders",
+    "name": "2 pc Tenders Kids Meal",
+    "category": "Family Deals",
+    "price": 5.19,
+    "badge": "Kids Meal",
+    "calories": "460 cal",
+    "servingSize": "Kids Meal",
+    "description": "2 crispy chicken tenders with kids side and kids drink ($5.19 NY).",
+    "itemsIncluded": [
+      "2 Pc Tenders",
+      "Kids Side",
+      "Kids Drink"
+    ],
+    "image": "images/chicken_tenders.jpg",
+    "isPopular": false,
+    "isBestValue": true,
+    "isFamilyMeal": false,
+    "isDeal": false
   }
 ];
 
@@ -1709,7 +1910,7 @@ const KFC_CITIES_DATA = [
 // 4. Render Menu Card HTML (USD + Badges + Serving/Calories)
 function createCardHTML(item) {
   const isGoldBadge = item.badge === 'Bestseller' || item.badge === 'Top Seller' || item.badge === 'Value Saver' || item.badge === 'Big Box';
-  const priceHTML = formatPriceHTML(item.price);
+  const priceHTML = formatPriceHTML(item.price, item.priceRange);
 
   return `
     <article class="food-card" data-id="${item.id}" data-category="${item.category}" data-price="${item.price}">
@@ -1776,8 +1977,8 @@ function renderSpotlightSections() {
   if (popularContainer) {
     const popularIds = [
       'sandwich-classic',
-      'chicken-2pc-drum-thigh',
-      'tenders-3pc-combo',
+      'sandwich-spicy',
+      'chicken-combo-2pc',
       'bowl-famous'
     ];
     const popularItems = popularIds.map(id => KFC_MENU_DATA.find(i => i.id === id)).filter(Boolean);
@@ -1785,30 +1986,30 @@ function renderSpotlightSections() {
   }
   if (bestValueContainer) {
     const valueIds = [
-      'sandwich-chicken-littles',
-      'wrap-classic',
-      'chicken-1pc-drum',
-      'side-biscuits-4pc'
+      'sandwich-snacker',
+      'go-bucket-nuggets',
+      'box-feast-7',
+      'box-feast-9'
     ];
     const valueItems = valueIds.map(id => KFC_MENU_DATA.find(i => i.id === id)).filter(Boolean);
     bestValueContainer.innerHTML = valueItems.map(createCardHTML).join('');
   }
   if (familyContainer) {
     const familyIds = [
+      'build-a-bucket-chicken',
+      'deal-10pc-family-feast',
       'family-8pc-meal',
-      'family-12pc-meal',
-      'family-12pc-tenders-meal',
-      'family-16pc-meal'
+      'family-12pc-meal'
     ];
     const familyItems = familyIds.map(id => KFC_MENU_DATA.find(i => i.id === id)).filter(Boolean);
     familyContainer.innerHTML = familyItems.map(createCardHTML).join('');
   }
   if (dealsContainer) {
     const dealIds = [
-      'deal-taste-of-kfc-20',
-      'deal-taste-of-kfc-2pc',
-      'deal-taste-of-kfc-4pc',
-      'deal-2-chicken-littles'
+      'dune-12th-spice-4pc',
+      'deal-10pc-meal-deal',
+      'box-feast-7',
+      'deal-10-wings-for-10'
     ];
     const dealsItems = dealIds.map(id => KFC_MENU_DATA.find(i => i.id === id)).filter(Boolean);
     dealsContainer.innerHTML = dealsItems.map(createCardHTML).join('');
@@ -1816,31 +2017,31 @@ function renderSpotlightSections() {
   if (bowlsContainer) {
     const bowlIds = [
       'bowl-famous',
-      'pot-pie-classic',
+      'pot-pie',
       'bowl-mac-cheese',
-      'bowl-smashd-potato'
+      'box-5pc-tenders-big'
     ];
     const bowlItems = bowlIds.map(id => KFC_MENU_DATA.find(i => i.id === id)).filter(Boolean);
     bowlsContainer.innerHTML = bowlItems.map(createCardHTML).join('');
   }
   if (tendersContainer) {
     const tenderIds = [
-      'tenders-3pc-combo',
-      'nuggets-8pc',
-      'saucy-nuggets-honey-bbq',
-      'tenders-4pc-box'
+      'go-bucket-tender',
+      'go-bucket-wings',
+      'wings-6pc',
+      'wings-wedges-combo'
     ];
     const tenderItems = tenderIds.map(id => KFC_MENU_DATA.find(i => i.id === id)).filter(Boolean);
     tendersContainer.innerHTML = tenderItems.map(createCardHTML).join('');
   }
   if (sidesContainer) {
     const sideIds = [
+      'side-potato-wedges',
       'side-secret-fries',
-      'side-mashed-potatoes-gravy',
-      'side-coleslaw',
-      'side-mac-cheese',
-      'side-biscuit-single',
-      'drink-mtn-dew-sweet-lightning'
+      'side-mashed-potatoes',
+      'dessert-choc-chip-cake',
+      'drink-sweet-lightning',
+      'drink-dirty-sodas'
     ];
     const sideItems = sideIds.map(id => KFC_MENU_DATA.find(i => i.id === id)).filter(Boolean);
     sidesContainer.innerHTML = sideItems.map(createCardHTML).join('');
@@ -1884,7 +2085,7 @@ function renderPriceTable(tableId, items) {
         <td><span class="table-category-badge">${item.category}</span></td>
         <td class="table-muted">${item.servingSize}</td>
         <td class="table-muted">${item.calories}</td>
-        <td class="table-price-pk" style="color:#d62300; font-weight:700;">$${item.price.toFixed(2)}</td>
+        <td class="table-price-pk" style="color:#d62300; font-weight:700;">${item.priceRange || ('$' + item.price.toFixed(2))}</td>
         <td class="table-price-usd">${item.isDeal ? 'Deal' : (item.isFamilyMeal ? 'Family Meal' : 'A La Carte / Combo')}</td>
         <td>
           <button class="btn-table-action" onclick="openItemModal('${item.id}')">Details</button>
@@ -1912,7 +2113,7 @@ function openItemModal(itemId) {
   if (!modalOverlay || !modalContainer) return;
 
   modalContainer.dataset.currentItemId = item.id;
-  const priceHTML = formatPriceHTML(item.price);
+  const priceHTML = formatPriceHTML(item.price, item.priceRange);
 
   modalContainer.innerHTML = `
     <button class="modal-close-btn" onclick="closeItemModal()" aria-label="Close dialog">&times;</button>
@@ -2489,10 +2690,106 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+
+// 15. Local Static Server / file:// Clean-URL Fallback
+function initLocalCleanUrlFallback() {
+  const isFileProtocol = window.location.protocol === 'file:';
+  const isLocalHost = ['localhost', '127.0.0.1', '0.0.0.0'].includes(window.location.hostname);
+  if (!isFileProtocol && !isLocalHost) return;
+
+  let useHtmlExt = isFileProtocol || window.location.pathname.endsWith('.html');
+
+  if (isLocalHost && !useHtmlExt) {
+    fetch('/menu', { method: 'HEAD' })
+      .then(res => { if (!res.ok) useHtmlExt = true; })
+      .catch(() => { useHtmlExt = true; });
+  }
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    const rawHref = link.getAttribute('href');
+    if (!rawHref || !rawHref.startsWith('/')) return;
+
+    const [pathPart, hashPart] = rawHref.split('#');
+    const [cleanPath, queryPart] = pathPart.split('?');
+    if (/\.[a-z0-9]+$/i.test(cleanPath)) return;
+
+    if (useHtmlExt) {
+      e.preventDefault();
+      let target = cleanPath === '/' ? 'index.html' : (cleanPath.replace(/^\//, '') + '.html');
+      if (!isFileProtocol) target = '/' + target;
+      if (queryPart) target += '?' + queryPart;
+      if (hashPart) target += '#' + hashPart;
+      window.location.href = target;
+    }
+  });
+}
+
+
+// 16. Homepage Live Search Handler (when #menu-grid-container is not present)
+function initHomepageSearch() {
+  if (document.getElementById('menu-grid-container')) return;
+  const searchInput = document.getElementById('menu-search-input');
+  const searchClear = document.getElementById('search-clear-btn');
+  if (!searchInput) return;
+
+  const anchor = document.querySelector('.category-nav-wrapper') || document.querySelector('main');
+  let resultsSection = document.getElementById('homepage-search-results');
+  if (!resultsSection && anchor) {
+    resultsSection = document.createElement('section');
+    resultsSection.id = 'homepage-search-results';
+    resultsSection.className = 'container';
+    resultsSection.style.display = 'none';
+    resultsSection.style.marginTop = '1.5rem';
+    resultsSection.innerHTML = '<div class="section-header"><span class="section-subtitle">Live Search</span><h2 class="section-title" id="hp-search-title">Search Results</h2></div><div class="food-grid" id="hp-search-grid"></div>';
+    anchor.insertAdjacentElement('afterend', resultsSection);
+  }
+
+  const runSearch = () => {
+    const q = searchInput.value.trim().toLowerCase();
+    if (searchClear) searchClear.style.display = q ? 'block' : 'none';
+    if (!resultsSection) return;
+    if (!q) {
+      resultsSection.style.display = 'none';
+      return;
+    }
+    const matches = KFC_MENU_DATA.filter(item =>
+      item.name.toLowerCase().includes(q) ||
+      item.category.toLowerCase().includes(q) ||
+      item.description.toLowerCase().includes(q) ||
+      item.itemsIncluded.some(inc => inc.toLowerCase().includes(q))
+    );
+    const titleEl = document.getElementById('hp-search-title');
+    if (titleEl) titleEl.textContent = `${matches.length} Result${matches.length === 1 ? '' : 's'} for "${searchInput.value.trim()}"`;
+    resultsSection.style.display = 'block';
+    renderMenuGrid('hp-search-grid', matches);
+  };
+
+  searchInput.addEventListener('input', runSearch);
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const q = searchInput.value.trim();
+      if (q) {
+        const isFile = window.location.protocol === 'file:';
+        window.location.href = (isFile ? 'menu.html' : '/menu') + '?q=' + encodeURIComponent(q);
+      }
+    }
+  });
+  if (searchClear) {
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      runSearch();
+    });
+  }
+}
+
 // DOM Content Loaded Initializer
 document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
   initAccordions();
   initBackToTop();
   initCurrencySwitcher();
+  initLocalCleanUrlFallback();
+  initHomepageSearch();
 });
