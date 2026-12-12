@@ -2583,7 +2583,7 @@ const KFC_MENU_DATA = [
  {
   "id": "chocolate-cake",
   "name": "Chocolate Cake",
-  "category": "Snacks & Sides",
+  "category": "Desserts",
   "price": 5.99,
   "priceRange": "$5.49\u2013$6.49",
   "badge": null,
@@ -2602,7 +2602,7 @@ const KFC_MENU_DATA = [
  {
   "id": "chocolate-chip-cake",
   "name": "Chocolate Chip Cake",
-  "category": "Snacks & Sides",
+  "category": "Desserts",
   "price": 6.19,
   "priceRange": "$5.49\u2013$7.99",
   "badge": null,
@@ -2621,7 +2621,7 @@ const KFC_MENU_DATA = [
  {
   "id": "chocolate-chunk-cookie",
   "name": "Chocolate Chunk Cookie",
-  "category": "Deals & Offers",
+  "category": "Desserts",
   "price": 0.99,
   "priceRange": "$0.99\u2013$1.59",
   "badge": null,
@@ -3571,7 +3571,7 @@ const KFC_MENU_DATA = [
  {
   "id": "jr-kfc-pie",
   "name": "Jr. KFC Pie",
-  "category": "Deals & Offers",
+  "category": "Desserts",
   "price": 2.99,
   "priceRange": "$1.99\u2013$2.99",
   "badge": null,
