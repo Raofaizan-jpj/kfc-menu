@@ -53,8 +53,253 @@
   ],
   "redirects": [
     {
-      "source": "/city-multan.html",
+      "source": "/bowls",
+      "destination": "/bowls-pot-pie",
+      "permanent": true
+    },
+    {
+      "source": "/tenders",
+      "destination": "/tenders-wings",
+      "permanent": true
+    },
+    {
+      "source": "/kids",
+      "destination": "/kids-meals",
+      "permanent": true
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms-of-service",
+      "permanent": true
+    },
+    {
+      "source": "/city-multan",
       "destination": "/cities",
+      "permanent": true
+    },
+    {
+      "source": "/city-jhelum",
+      "destination": "/cities",
+      "permanent": true
+    },
+    {
+      "source": "/menu.html",
+      "destination": "/menu",
+      "permanent": true
+    },
+    {
+      "source": "/burgers.html",
+      "destination": "/burgers",
+      "permanent": true
+    },
+    {
+      "source": "/chicken.html",
+      "destination": "/chicken",
+      "permanent": true
+    },
+    {
+      "source": "/combos.html",
+      "destination": "/combos",
+      "permanent": true
+    },
+    {
+      "source": "/signature-boxes.html",
+      "destination": "/signature-boxes",
+      "permanent": true
+    },
+    {
+      "source": "/family-deals.html",
+      "destination": "/family-deals",
+      "permanent": true
+    },
+    {
+      "source": "/snacks.html",
+      "destination": "/snacks",
+      "permanent": true
+    },
+    {
+      "source": "/beverages.html",
+      "destination": "/beverages",
+      "permanent": true
+    },
+    {
+      "source": "/deals.html",
+      "destination": "/deals",
+      "permanent": true
+    },
+    {
+      "source": "/nutrition.html",
+      "destination": "/nutrition",
+      "permanent": true
+    },
+    {
+      "source": "/limited-time.html",
+      "destination": "/limited-time",
+      "permanent": true
+    },
+    {
+      "source": "/kfc-deals-december-2026.html",
+      "destination": "/kfc-deals-december-2026",
+      "permanent": true
+    },
+    {
+      "source": "/bowls-pot-pie.html",
+      "destination": "/bowls-pot-pie",
+      "permanent": true
+    },
+    {
+      "source": "/tenders-wings.html",
+      "destination": "/tenders-wings",
+      "permanent": true
+    },
+    {
+      "source": "/kids-meals.html",
+      "destination": "/kids-meals",
+      "permanent": true
+    },
+    {
+      "source": "/cities.html",
+      "destination": "/cities",
+      "permanent": true
+    },
+    {
+      "source": "/city-new-york.html",
+      "destination": "/city-new-york",
+      "permanent": true
+    },
+    {
+      "source": "/city-los-angeles.html",
+      "destination": "/city-los-angeles",
+      "permanent": true
+    },
+    {
+      "source": "/city-chicago.html",
+      "destination": "/city-chicago",
+      "permanent": true
+    },
+    {
+      "source": "/city-houston.html",
+      "destination": "/city-houston",
+      "permanent": true
+    },
+    {
+      "source": "/city-miami.html",
+      "destination": "/city-miami",
+      "permanent": true
+    },
+    {
+      "source": "/city-dallas.html",
+      "destination": "/city-dallas",
+      "permanent": true
+    },
+    {
+      "source": "/city-phoenix.html",
+      "destination": "/city-phoenix",
+      "permanent": true
+    },
+    {
+      "source": "/city-philadelphia.html",
+      "destination": "/city-philadelphia",
+      "permanent": true
+    },
+    {
+      "source": "/city-san-antonio.html",
+      "destination": "/city-san-antonio",
+      "permanent": true
+    },
+    {
+      "source": "/city-san-diego.html",
+      "destination": "/city-san-diego",
+      "permanent": true
+    },
+    {
+      "source": "/city-atlanta.html",
+      "destination": "/city-atlanta",
+      "permanent": true
+    },
+    {
+      "source": "/city-orlando.html",
+      "destination": "/city-orlando",
+      "permanent": true
+    },
+    {
+      "source": "/city-las-vegas.html",
+      "destination": "/city-las-vegas",
+      "permanent": true
+    },
+    {
+      "source": "/city-seattle.html",
+      "destination": "/city-seattle",
+      "permanent": true
+    },
+    {
+      "source": "/city-denver.html",
+      "destination": "/city-denver",
+      "permanent": true
+    },
+    {
+      "source": "/city-san-francisco.html",
+      "destination": "/city-san-francisco",
+      "permanent": true
+    },
+    {
+      "source": "/city-boston.html",
+      "destination": "/city-boston",
+      "permanent": true
+    },
+    {
+      "source": "/city-austin.html",
+      "destination": "/city-austin",
+      "permanent": true
+    },
+    {
+      "source": "/city-columbus.html",
+      "destination": "/city-columbus",
+      "permanent": true
+    },
+    {
+      "source": "/city-charlotte.html",
+      "destination": "/city-charlotte",
+      "permanent": true
+    },
+    {
+      "source": "/city-indianapolis.html",
+      "destination": "/city-indianapolis",
+      "permanent": true
+    },
+    {
+      "source": "/city-jacksonville.html",
+      "destination": "/city-jacksonville",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy.html",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/disclaimer.html",
+      "destination": "/disclaimer",
+      "permanent": true
+    },
+    {
+      "source": "/editorial-policy.html",
+      "destination": "/editorial-policy",
+      "permanent": true
+    },
+    {
+      "source": "/terms-of-service.html",
+      "destination": "/terms-of-service",
       "permanent": true
     },
     {
@@ -63,16 +308,12 @@
         {
           "type": "query",
           "key": "city",
-          "value": "jhelum"
+          "value": "(?<city>.*)"
         }
       ],
       "destination": "/cities",
       "permanent": true
-    },
-    {
-      "source": "/city",
-      "destination": "/cities",
-      "permanent": true
     }
-  ]
+  ],
+  "trailingSlash": false
 }
