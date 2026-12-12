@@ -2879,3 +2879,4 @@ img{max-width:100%;height:auto}
 .quick-picks{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem;max-width:1100px;margin:1rem auto 0}
 .quick-picks a{font-size:.85rem!important;padding:.45rem .9rem!important;white-space:nowrap}
 @media (min-width:900px){.quick-picks{flex-wrap:nowrap}}
+.quick-picks-label{white-space:nowrap}
