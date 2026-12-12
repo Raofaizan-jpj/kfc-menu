@@ -2873,3 +2873,6 @@ img{max-width:100%;height:auto}
 @media(max-width:420px){.cards-grid,.food-grid,.menu-grid{grid-template-columns:1fr}}
 
 .hero-title span{color:#ffffff!important}
+.hero-section,.hero-home{padding-top:150px!important;padding-bottom:60px!important;box-sizing:border-box}
+.hero-title{margin-top:0!important}
+@media (max-width:640px){.hero-section,.hero-home{padding-top:120px!important}}
