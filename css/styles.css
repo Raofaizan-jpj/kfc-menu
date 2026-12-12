@@ -2871,3 +2871,5 @@ img{max-width:100%;height:auto}
 .card-calorie-pill{display:none!important}
 @media(max-width:640px){.cards-grid,.food-grid,.menu-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.9rem}}
 @media(max-width:420px){.cards-grid,.food-grid,.menu-grid{grid-template-columns:1fr}}
+
+.hero-title span{color:#ffffff!important}
