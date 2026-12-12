@@ -104,11 +104,14 @@ const CURRENCY_CONFIG = {
   disclaimer: "Prices listed are standard estimated retail averages for US KFC outlets. Franchise pricing may vary by US city, state taxes, drive-thru, and delivery platforms (DoorDash, Uber Eats, Grubhub)."
 };
 
-function formatPriceHTML(price) {
+function formatPriceHTML(price, priceRange) {
   const numericPrice = typeof price === 'number' ? price : parseFloat(price);
+  let label = '$' + numericPrice.toFixed(2);
+  if (priceRange) label = String(priceRange).replace(/\$0\.00/g, 'Free');
+  if (!numericPrice || numericPrice <= 0) label = 'Free / varies';
   return `
     <div class="card-price-stack">
-      <span class="price-primary">$${numericPrice.toFixed(2)}</span>
+      <span class="price-primary">${label}</span>
       <span class="price-secondary">USD Menu Price</span>
     </div>
   `;
@@ -2715,11 +2718,11 @@ const KFC_MENU_DATA = [
   "name": "Classic Ranch Sauce",
   "category": "Snacks & Sides",
   "price": 0.39,
-  "priceRange": "$0.00\u2013$0.99",
+  "priceRange": "Free\u2013$0.99",
   "badge": null,
   "calories": "",
   "servingSize": "1 item",
-  "description": "Real pickup price checked 12 December 2026 at 22 of 22 named KFC stores. Typical $0.39, range $0.00\u2013$0.99 before tax.",
+  "description": "Real pickup price checked 12 December 2026 at 22 of 22 named KFC stores. Typical $0.39, range free at some stores to $0.99 before tax.",
   "itemsIncluded": [
    "Classic Ranch Sauce"
   ],
@@ -3399,11 +3402,11 @@ const KFC_MENU_DATA = [
   "name": "Honey BBQ Sauce",
   "category": "Snacks & Sides",
   "price": 0.39,
-  "priceRange": "$0.00\u2013$0.99",
+  "priceRange": "Free\u2013$0.99",
   "badge": null,
   "calories": "",
   "servingSize": "1 item",
-  "description": "Real pickup price checked 12 December 2026 at 22 of 22 named KFC stores. Typical $0.39, range $0.00\u2013$0.99 before tax.",
+  "description": "Real pickup price checked 12 December 2026 at 22 of 22 named KFC stores. Typical $0.39, range free at some stores to $0.99 before tax.",
   "itemsIncluded": [
    "Honey BBQ Sauce"
   ],
@@ -3456,11 +3459,11 @@ const KFC_MENU_DATA = [
   "name": "Honey Mustard Sauce",
   "category": "Snacks & Sides",
   "price": 0.39,
-  "priceRange": "$0.00\u2013$0.99",
+  "priceRange": "Free\u2013$0.99",
   "badge": null,
   "calories": "",
   "servingSize": "1 item",
-  "description": "Real pickup price checked 12 December 2026 at 22 of 22 named KFC stores. Typical $0.39, range $0.00\u2013$0.99 before tax.",
+  "description": "Real pickup price checked 12 December 2026 at 22 of 22 named KFC stores. Typical $0.39, range free at some stores to $0.99 before tax.",
   "itemsIncluded": [
    "Honey Mustard Sauce"
   ],
@@ -3475,11 +3478,11 @@ const KFC_MENU_DATA = [
   "name": "Honey Sauce",
   "category": "Snacks & Sides",
   "price": 0.0,
-  "priceRange": "$0.00\u2013$0.05",
+  "priceRange": "Free\u2013$0.05",
   "badge": null,
   "calories": "",
   "servingSize": "1 item",
-  "description": "Real pickup price checked 12 December 2026 at 15 of 22 named KFC stores. Typical $0.00, range $0.00\u2013$0.05 before tax.",
+  "description": "Real pickup price checked 12 December 2026 at 15 of 22 named KFC stores. Usually free with a meal, up to $0.05 at some stores before tax.",
   "itemsIncluded": [
    "Honey Sauce"
   ],
@@ -3494,11 +3497,11 @@ const KFC_MENU_DATA = [
   "name": "Hot Sauce",
   "category": "Snacks & Sides",
   "price": 0.0,
-  "priceRange": "$0.00\u2013$0.05",
+  "priceRange": "Free\u2013$0.05",
   "badge": null,
   "calories": "",
   "servingSize": "1 item",
-  "description": "Real pickup price checked 12 December 2026 at 15 of 22 named KFC stores. Typical $0.00, range $0.00\u2013$0.05 before tax.",
+  "description": "Real pickup price checked 12 December 2026 at 15 of 22 named KFC stores. Usually free with a meal, up to $0.05 at some stores before tax.",
   "itemsIncluded": [
    "Hot Sauce"
   ],
@@ -3608,11 +3611,11 @@ const KFC_MENU_DATA = [
   "name": "KFC Sauce",
   "category": "Snacks & Sides",
   "price": 0.39,
-  "priceRange": "$0.00\u2013$0.99",
+  "priceRange": "Free\u2013$0.99",
   "badge": null,
   "calories": "",
   "servingSize": "1 item",
-  "description": "Real pickup price checked 12 December 2026 at 21 of 22 named KFC stores. Typical $0.39, range $0.00\u2013$0.99 before tax.",
+  "description": "Real pickup price checked 12 December 2026 at 21 of 22 named KFC stores. Typical $0.39, range free at some stores to $0.99 before tax.",
   "itemsIncluded": [
    "KFC Sauce"
   ],
@@ -3646,11 +3649,11 @@ const KFC_MENU_DATA = [
   "name": "Ketchup",
   "category": "Snacks & Sides",
   "price": 0.0,
-  "priceRange": "$0.00\u2013$0.05",
+  "priceRange": "Free\u2013$0.05",
   "badge": null,
   "calories": "",
   "servingSize": "1 item",
-  "description": "Real pickup price checked 12 December 2026 at 15 of 22 named KFC stores. Typical $0.00, range $0.00\u2013$0.05 before tax.",
+  "description": "Real pickup price checked 12 December 2026 at 15 of 22 named KFC stores. Usually free with a meal, up to $0.05 at some stores before tax.",
   "itemsIncluded": [
    "Ketchup"
   ],
@@ -5849,8 +5852,8 @@ function renderPriceTable(tableId, items) {
         </td>
         <td><span class="table-category-badge">${item.category}</span></td>
         <td class="table-muted">${item.servingSize}</td>
-        <td class="table-muted">${item.calories}</td>
-        <td class="table-price-pk" style="color:#d62300; font-weight:700;">${item.priceRange || ('$' + item.price.toFixed(2))}</td>
+        <td class="table-muted">${item.calories && String(item.calories).trim() ? item.calories : 'Not listed'}</td>
+        <td class="table-price-pk" style="color:#d62300; font-weight:700;">${(item.priceRange ? String(item.priceRange).replace(/\$0\.00/g,'Free') : (item.price > 0 ? '$' + item.price.toFixed(2) : 'Free / varies'))}</td>
         <td class="table-price-usd">${item.isDeal ? 'Deal' : (item.isFamilyMeal ? 'Family Meal' : 'A La Carte / Combo')}</td>
         <td>
           <button class="btn-table-action" onclick="openItemModal('${item.id}')">Details</button>
@@ -5974,7 +5977,14 @@ function initMenuPage(initialCategory = 'All') {
   function getFilteredItems() {
     const citySlugFromPath = (window.location.pathname.match(/city-([a-z-]+)/)||[])[1];
     const sourceItems = (citySlugFromPath && KFC_CITY_ITEMS[citySlugFromPath]) ? KFC_CITY_ITEMS[citySlugFromPath] : KFC_MENU_DATA;
+    const pagePath = window.location.pathname;
     return sourceItems.filter(item => {
+      if (pagePath.includes('/family-deals') && activeCategory !== 'All') {
+        if (item.category !== 'Family Deals') return false;
+      }
+      if (pagePath.endsWith('/deals') && activeCategory !== 'All') {
+        if (item.category !== 'Deals & Offers') return false;
+      }
       // Category match
       const targetCat = activeCategory.toLowerCase();
       const itemCat = item.category.toLowerCase();
@@ -6266,7 +6276,14 @@ function setupCityMenuControls(city) {
   function getCityFilteredItems() {
     const citySlugFromPath = (window.location.pathname.match(/city-([a-z-]+)/)||[])[1];
     const sourceItems = (citySlugFromPath && KFC_CITY_ITEMS[citySlugFromPath]) ? KFC_CITY_ITEMS[citySlugFromPath] : KFC_MENU_DATA;
+    const pagePath = window.location.pathname;
     return sourceItems.filter(item => {
+      if (pagePath.includes('/family-deals') && activeCategory !== 'All') {
+        if (item.category !== 'Family Deals') return false;
+      }
+      if (pagePath.endsWith('/deals') && activeCategory !== 'All') {
+        if (item.category !== 'Deals & Offers') return false;
+      }
       // Category match
       let matchCat = true;
       if (activeCategory !== 'All') {

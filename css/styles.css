@@ -2865,7 +2865,7 @@ img{max-width:100%;height:auto}
 
 /* === One-bundle final polish: heroes, grids, readability (local) === */
 .hero-section,.hero-home{background-position:center center!important;background-size:cover!important}
-.hero-section::before,.hero-home::before{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.55))!important}
+.hero-section::before,.hero-home::before{opacity:.45!important}
 .cards-grid,.food-grid,.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;justify-content:center}
 .food-card{max-width:380px;width:100%;margin-inline:auto}
 .card-calorie-pill{display:none!important}
