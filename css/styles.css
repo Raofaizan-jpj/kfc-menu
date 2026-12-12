@@ -399,13 +399,30 @@ button, input, select, textarea {
 .hero-boxes::before { background-image: url('../images/cat_boxes.webp'); }
 .hero-family::before { background-image: url('../images/cat_family.webp'); }
 .hero-snacks::before { background-image: url('../images/cat_snacks.webp'); }
-.hero-beverages::before { background-image: url('../images/crispy_fries.webp'); }
+.hero-beverages::before { background-image: url('../images/kfc_drinks.webp'); }
 .hero-deals::before { background-image: url('../images/family_festival.webp'); }
 .hero-cities::before { background-image: url('../images/family_bucket.webp'); }
 .hero-city::before { background-image: url('../images/fried_chicken.webp'); }
-.hero-about::before { background-image: url('../images/cat_burgers.webp'); }
+.hero-about::before { background-image: url('../images/fried_chicken.webp'); }
 .hero-contact::before { background-image: url('../images/chicken_tenders.webp'); }
-.hero-disclaimer::before { background-image: url('../images/crispy_fries.webp'); }
+.hero-disclaimer::before { background-image: url('../images/hero_bg.webp'); }
+
+
+/* Per-page hero images (real food photos, compressed WebP) */
+.hero-bowls::before { background-image: url('../images/kfc_famous_bowl.webp'); }
+.hero-kids::before { background-image: url('../images/chicken_nuggets.webp'); }
+.hero-limited::before { background-image: url('../images/cat_combos.webp'); }
+.hero-nutrition::before { background-image: url('../images/kfc_coleslaw.webp'); }
+.hero-tenders::before { background-image: url('../images/chicken_tenders.webp'); }
+.hero-deals-dec::before { background-image: url('../images/family_festival.webp'); }
+.hero-city-1::before { background-image: url('../images/fried_chicken.webp'); }
+.hero-city-2::before { background-image: url('../images/bucket_pieces.webp'); }
+.hero-city-3::before { background-image: url('../images/cat_burgers.webp'); }
+.hero-city-4::before { background-image: url('../images/cat_family.webp'); }
+.hero-city-5::before { background-image: url('../images/chicken_tenders.webp'); }
+.hero-city-6::before { background-image: url('../images/family_bucket.webp'); }
+.hero-city-7::before { background-image: url('../images/cat_chicken.webp'); }
+.hero-city-8::before { background-image: url('../images/cat_combos.webp'); }
 
 .hero-section > .container {
   position: relative;
@@ -2341,8 +2358,8 @@ button, input, select, textarea {
     display: inline-flex;
   }
   .hero-section {
-    height: auto;
-    min-height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
     padding: 3.5rem 0 2.5rem 0;
   }
   .hero-title {
@@ -2633,3 +2650,15 @@ button, input, select, textarea {
   border-top: 1px dashed #E2E8F0;
 }
 
+
+/* Complete-fix: hero + mobile safety */
+.hero-section{min-height:100vh;min-height:100dvh}
+img{max-width:100%;height:auto}
+.table-wrap,table{display:block;max-width:100%;overflow-x:auto}
+.footer-complete-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem}
+@media (max-width:640px){.hero-title{font-size:2rem}.food-grid{grid-template-columns:1fr}}
+
+/* visual audit fixes */
+.menu-grid,.food-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important}
+.card-calorie-pill{padding:.35rem .7rem!important;white-space:normal!important;line-height:1.25!important;max-width:92%}
+.footer-col address{line-height:1.7}

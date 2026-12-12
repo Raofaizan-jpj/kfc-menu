@@ -5724,7 +5724,7 @@ function createCardHTML(item) {
       <div class="card-body">
         <div class="card-meta-top">
           <span class="card-category">${item.category}</span>
-          <span class="card-serving-tag">🍽️ ${item.servingSize}</span>
+          
         </div>
         <h3 class="card-title">${item.name}</h3>
         <p class="card-desc">${item.description}</p>
